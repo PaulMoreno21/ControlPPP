@@ -104,7 +104,8 @@ public class AssignmentAdministrationService {
                         "Un administrador de laboratorio no puede mover una asignación desde otro laboratorio.");
             }
             previous.setCurrent(HISTORICAL);
-            assignmentRepository.save(previous);
+            // Liberar el índice único de asignación vigente antes de insertar la nueva.
+            assignmentRepository.saveAndFlush(previous);
         }
 
         LocalDateTime assignedAt = LocalDateTime.now(clock);

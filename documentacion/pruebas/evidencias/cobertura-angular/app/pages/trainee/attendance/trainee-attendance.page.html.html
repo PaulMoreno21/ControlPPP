@@ -1,0 +1,274 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for app/pages/trainee/attendance/trainee-attendance.page.html</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">app/pages/trainee/attendance</a> trainee-attendance.page.html</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">88.46% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>138/156</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">78.57% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>22/28</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/3</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">97.43% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>38/39</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">&lt;main class="dashboard attendance-page"&gt;
+  &lt;div class="page-heading"&gt;
+    &lt;div&gt;&lt;span class="eyebrow"&gt;ÁREA DE PRACTICANTE&lt;/span&gt;&lt;h1&gt;Horario de trabajo&lt;/h1&gt;&lt;p&gt;Registra tu entrada y salida de la jornada de hoy.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&nbsp;
+  @if (errorMessage) { &lt;div class="feedback error-feedback" role="alert"&gt;{{ errorMessage }}&lt;/div&gt; }
+  @if (successMessage) { &lt;div class="feedback success-feedback" role="status"&gt;{{ successMessage }}&lt;/div&gt; }
+&nbsp;
+  &lt;section class="attendance-card" aria-labelledby="attendance-heading"&gt;
+    &lt;div class="attendance-heading"&gt;
+      &lt;div&gt;&lt;span class="eyebrow"&gt;JORNADA DE HOY&lt;/span&gt;&lt;h2 id="attendance-heading"&gt;{{ currentDate }}&lt;/h2&gt;&lt;p&gt;Registra cada paso para completar tu asistencia diaria.&lt;/p&gt;&lt;/div&gt;
+      &lt;span class="attendance-status" [class.in-progress]="status === 'IN_PROGRESS'" [class.completed]="status === 'COMPLETED'"&gt;{{ statusLabel }}&lt;/span&gt;
+    &lt;/div&gt;
+&nbsp;
+    &lt;div class="attendance-times"&gt;
+      &lt;div class="time-item" [class.complete]="attendance?.checkIn"&gt;&lt;span class="time-icon entry-icon" aria-hidden="true"&gt;{{ attendance?.checkIn ? '✓' : '1' }}&lt;/span&gt;&lt;div&gt;&lt;small&gt;Entrada&lt;/small&gt;&lt;strong&gt;{{ attendance ? formatTime(attendance.checkIn) : 'Pendiente' }}&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="time-divider" [class.complete]="attendance?.checkOut" aria-hidden="true"&gt;&lt;/div&gt;
+      &lt;div class="time-item" [class.complete]="attendance?.checkOut"&gt;&lt;span class="time-icon exit-icon" aria-hidden="true"&gt;<span class="branch-0 cbranch-no" title="branch not covered" >{{ attendance?.checkOut ? '✓' : '2' }}&lt;</span>/span&gt;&lt;div&gt;&lt;small&gt;Salida&lt;/small&gt;&lt;strong&gt;{{ attendance ? formatTime(attendance.checkOut) : 'Pendiente' }}&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&nbsp;
+    @if (status === 'NOT_STARTED') {
+      &lt;div class="attendance-action"&gt;&lt;p&gt;Registra tu entrada al iniciar la jornada. El sistema usa la fecha y hora del servidor para guardar la asistencia.&lt;/p&gt;&lt;button class="primary-button" type="button" <span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(click)="r</span></span>egisterCheckIn()" [</span>disabled]="saving"&gt;<span class="branch-0 cbranch-no" title="branch not covered" >{{ saving ? 'Registrando…' : 'Registrar entrada' }}&lt;</span>/button&gt;&lt;/div&gt;
+    } @else if (status === 'IN_PROGRESS') {
+      &lt;div class="attendance-action"&gt;&lt;p&gt;Tu jornada está abierta. Registra la salida al terminar; al completar seis horas el sistema la cierra automáticamente.&lt;/p&gt;&lt;button class="primary-button" type="button" <span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(click)="r</span></span>egisterCheckOut()" [</span>disabled]="saving"&gt;<span class="branch-0 cbranch-no" title="branch not covered" >{{ saving ? 'Registrando…' : 'Registrar salida' }}&lt;</span>/button&gt;&lt;/div&gt;
+    } @else {
+<span class="cstat-no" title="statement not covered" >      &lt;div class="attendance-complete"&gt;&lt;strong&gt;<span class="cstat-no" title="statement not covered" >J</span>ornada finalizada<span class="cstat-no" title="statement not covered" >&lt;</span>/strong&gt;<span class="cstat-no" title="statement not covered" >&lt;</span>span&gt;<span class="cstat-no" title="statement not covered" >L</span>a entrada y salida de hoy quedaron registradas.<span class="cstat-no" title="statement not covered" >&lt;</span>/span&gt;&lt;/div&gt;</span>
+    }
+  &lt;/section&gt;
+&nbsp;
+  &lt;section class="attendance-history-card" aria-labelledby="attendance-history-title"&gt;
+    &lt;div class="history-heading"&gt;
+      &lt;div&gt;&lt;span class="eyebrow"&gt;REGISTRO PERSONAL&lt;/span&gt;&lt;h2 id="attendance-history-title"&gt;Jornadas anteriores&lt;/h2&gt;&lt;/div&gt;
+      &lt;span class="history-count"&gt;{{ totalAttendanceHistory }} {{ totalAttendanceHistory === 1 ? 'jornada' : 'jornadas' }}&lt;/span&gt;
+    &lt;/div&gt;
+<span class="branch-0 cbranch-no" title="branch not covered" >    @if (historyError) { <span class="cstat-no" title="statement not covered" >&lt;</span>div class="feedback error-feedback" role="alert"&gt;<span class="cstat-no" title="statement not covered" >N</span>o se pudo cargar el historial: {{ historyError }}<span class="cstat-no" title="statement not covered" >&lt;</span>/div&gt; }</span>
+    @if (totalAttendanceHistory === 0) {
+      &lt;div class="empty-state"&gt;
+<span class="branch-0 cbranch-no" title="branch not covered" >        @if (historyLoading) { <span class="cstat-no" title="statement not covered" ></span>&lt;span&gt;<span class="cstat-no" title="statement not covered" >C</span>argando jornadas…<span class="cstat-no" title="statement not covered" >&lt;</span>/span&gt; }</span>
+        @else { &lt;strong&gt;Aún no hay jornadas registradas&lt;/strong&gt;&lt;span&gt;Las asistencias registradas aparecerán aquí.&lt;/span&gt; }
+      &lt;/div&gt;
+    } @else {
+      &lt;div class="table-scroll"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Fecha&lt;/th&gt;&lt;th&gt;Entrada&lt;/th&gt;&lt;th&gt;Salida&lt;/th&gt;&lt;th&gt;Total trabajado&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            @for (day of visibleAttendanceHistory; track day.id) {
+              &lt;tr&gt;
+                &lt;td class="date-cell"&gt;{{ displayDate(day.date) }}&lt;/td&gt;
+                &lt;td&gt;{{ formatTime(day.checkIn) }}&lt;/td&gt;
+                &lt;td&gt;{{ formatTime(day.checkOut) }}&lt;/td&gt;
+                &lt;td&gt;{{ workedDuration(day) }}&lt;/td&gt;
+                &lt;td&gt;&lt;span class="history-status" [class.completed]="day.checkOut"&gt;<span class="branch-0 cbranch-no" title="branch not covered" >{{ day.checkOut ? 'Completada' : 'En curso' }}&lt;</span>/span&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+            }
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;app-pagination [totalItems]="totalAttendanceHistory" [pageSize]="pageSize" [currentPage]="currentPage" [disabled]="historyLoading" <span class="cstat-no" title="statement not covered" ><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(pageChange)="l</span></span>oadHistory($event)" /&gt;</span>
+      &lt;/div&gt;
+    }
+  &lt;/section&gt;
+&nbsp;
+  &lt;footer class="dashboard-footer"&gt;Control PPP &lt;span&gt;·&lt;/span&gt; Universidad de las Fuerzas Armadas ESPE&lt;/footer&gt;
+&lt;/main&gt;
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-11-30T15:15:40.890Z
+            </div>
+        <script src="../../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../../sorter.js"></script>
+        <script src="../../../../block-navigation.js"></script>
+    </body>
+</html>
+    

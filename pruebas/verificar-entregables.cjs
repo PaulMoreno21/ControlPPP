@@ -1,0 +1,31 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { JSDOM } = require('../Frontend/node_modules/jsdom');
+const root = path.resolve(__dirname, '..');
+const folder = path.join(root, 'documentacion/pruebas');
+const read = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+const matrix = read(path.join(folder, 'Matriz_Pruebas.json'));
+const summary = read(path.join(folder, 'evidencias/resumen-ejecucion.json'));
+assert.equal(matrix.length, summary.totalMatrix);
+assert.equal(new Set(matrix.map(row => row.ID)).size, matrix.length);
+assert.equal(matrix.filter(row => row.ID.startsWith('ANG-')).length, summary.angular.tests);
+assert.equal(matrix.filter(row => row.ID.startsWith('BE-')).length, summary.backend.tests);
+const dom = new JSDOM(fs.readFileSync(path.join(folder, 'Reporte_Pruebas.html'), 'utf8'), { runScripts: 'dangerously' });
+const document = dom.window.document;
+assert.equal(document.querySelectorAll('#cases details').length, matrix.length);
+const select = document.getElementById('state');
+select.value = 'NO EJECUTADA';
+select.dispatchEvent(new dom.window.Event('change'));
+assert.equal(document.querySelectorAll('#cases details').length, summary.plannedManual);
+for (const link of document.querySelectorAll('a[href]')) {
+  const href = link.getAttribute('href');
+  if (!href.startsWith('http')) assert.ok(fs.existsSync(path.resolve(folder, href)), 'Enlace inexistente: ' + href);
+}
+dom.window.close();
+const api = read(path.join(root, 'documentacion/api/openapi.json'));
+assert.ok(!api.components.schemas.AuthenticatedUser.properties.passwordChangeRequired.writeOnly);
+assert.deepEqual(Object.keys(api.paths['/api/v1/reports/trainees/{traineeId}/bitacora.csv'].get.responses['200'].content), ['text/csv']);
+assert.ok(!api.components.schemas.LoginResponse);
+assert.equal(fs.readFileSync(path.join(folder, 'Reporte_Pruebas.pdf')).subarray(0, 5).toString(), '%PDF-');
+console.log('Entregables verificados: matriz, conteos, filtros HTML, enlaces, PDF y convenciones del contrato.');

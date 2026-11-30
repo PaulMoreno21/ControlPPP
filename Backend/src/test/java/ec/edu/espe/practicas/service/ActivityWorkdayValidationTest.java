@@ -43,6 +43,7 @@ class ActivityWorkdayValidationTest {
         existing = Activity.draft(trainee, originalDate, "Actividad anterior", BigDecimal.ONE);
         ReflectionTestUtils.setField(existing, "id", 10L);
         when(users.findById(3L)).thenReturn(Optional.of(trainee));
+        when(users.findByIdForUpdate(3L)).thenReturn(Optional.of(trainee));
         when(activities.findById(10L)).thenReturn(Optional.of(existing));
         when(activities.save(any(Activity.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(holidays.existsByDateAndActive(holiday, 1)).thenReturn(true);

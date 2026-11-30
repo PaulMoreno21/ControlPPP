@@ -96,6 +96,37 @@
             }
           },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest",
+            "watch": false,
+            "reporters": [
+              "default",
+              [
+                "junit",
+                {
+                  "outputFile": "../documentacion/pruebas/evidencias/angular-junit.xml"
+                }
+              ],
+              [
+                "json",
+                {
+                  "outputFile": "../documentacion/pruebas/evidencias/angular-resultados.json"
+                }
+              ]
+            ],
+            "coverage": true,
+            "coverageReporters": [
+              "text",
+              "html",
+              "json-summary",
+              "lcov"
+            ],
+            "runnerConfig": "vitest.config.mts"
+          }
         }
       }
     }

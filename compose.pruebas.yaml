@@ -1,0 +1,50 @@
+# Complemento opcional: no cambia los servicios del despliegue normal.
+services:
+  pruebas-backend:
+    profiles: [pruebas]
+    build:
+      context: .
+      dockerfile: pruebas/docker/Backend.Dockerfile
+    working_dir: /workspace/Backend
+    environment:
+      GRADLE_USER_HOME: /gradle-cache
+      ORACLE_JDBC_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+      ORACLE_USERNAME: CTRLPPP
+      APP_HOLIDAY_SYNC_ENABLED: "false"
+      RUN_ORACLE_CONTEXT_TESTS: ${RUN_ORACLE_CONTEXT_TESTS:-false}
+      RUN_ORACLE_READONLY_TESTS: ${RUN_ORACLE_READONLY_TESTS:-false}
+      RUN_ORACLE_WORKFLOW_TESTS: ${RUN_ORACLE_WORKFLOW_TESTS:-false}
+      RUN_ORACLE_HTTP_TESTS: ${RUN_ORACLE_HTTP_TESTS:-false}
+      TZ: America/Guayaquil
+    secrets: [oracle_app_password, jwt_secret]
+    volumes:
+      - ./Backend:/workspace/Backend
+      - ./pruebas:/workspace/pruebas
+      - ./documentacion/pruebas:/workspace/documentacion/pruebas
+      - ./.local/pruebas:/workspace/.local
+      - pruebas-gradle:/gradle-cache
+    entrypoint: [sh, /workspace/pruebas/docker/backend.sh]
+    depends_on:
+      oracle: {condition: service_healthy}
+    networks: [private]
+    mem_limit: 2g
+
+  pruebas-frontend:
+    profiles: [pruebas]
+    image: node:24-alpine
+    working_dir: /workspace/Frontend
+    environment:
+      CI: "true"
+    volumes:
+      - ./Frontend:/workspace/Frontend
+      - ./Backend/src/main/java:/workspace/Backend/src/main/java:ro
+      - ./pruebas:/workspace/pruebas
+      - ./documentacion/api:/workspace/documentacion/api
+      - ./documentacion/pruebas:/workspace/documentacion/pruebas
+      - pruebas-node:/workspace/Frontend/node_modules
+    command: [sh, -c, "npm ci && node ../pruebas/generar-openapi.cjs && npm test && npm run build && npm run api:validate && node ../pruebas/documentar-api.cjs"]
+    mem_limit: 2g
+
+volumes:
+  pruebas-gradle:
+  pruebas-node:

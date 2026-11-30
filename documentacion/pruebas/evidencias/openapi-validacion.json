@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30T15:15:59.531Z",
+  "status": "APROBADO",
+  "operations": 61,
+  "schemas": 48,
+  "examples": 10,
+  "checks": [
+    "Swagger Parser: estructura y referencias OpenAPI 3.1",
+    "operationId únicos",
+    "Parámetros de ruta obligatorios",
+    "CSRF en todas las escrituras",
+    "Equivalencia JSON/YAML",
+    "10 ejemplos de cuerpos validados con JSON Schema 2020-12"
+  ],
+  "scope": "Validación estática. No demuestra respuestas reales HTTP."
+}

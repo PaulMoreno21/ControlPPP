@@ -1,0 +1,1818 @@
+﻿{
+    "collectedAt":  "2026-11-27T14:50:54.5667508Z",
+    "command":  "gradlew.bat test --rerun-tasks --no-daemon",
+    "scope":  "Incluye pruebas ejecutadas con Oracle real. Las de flujo usan rollback; las de concurrencia y HTTP limpian únicamente sus fixtures por ID. Las secuencias Oracle avanzan.",
+    "oracleExecuted":  15,
+    "suites":  [
+                   {
+                       "name":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                       "tests":  10,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.703,
+                       "timestamp":  "2026-11-27T14:46:09.080Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.config.PerformanceConfigurationTest",
+                       "tests":  2,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.009,
+                       "timestamp":  "2026-11-27T14:46:09.783Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.controller.AsyncExportTest",
+                       "tests":  2,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.154,
+                       "timestamp":  "2026-11-27T14:46:09.792Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.controller.AuditPaginationTest",
+                       "tests":  2,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.267,
+                       "timestamp":  "2026-11-27T14:46:09.946Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                       "tests":  15,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.412,
+                       "timestamp":  "2026-11-27T14:46:10.214Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.integration.OracleConcurrentActivitiesIntegrationTest",
+                       "tests":  1,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  11.361,
+                       "timestamp":  "2026-11-27T14:45:57.687Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.integration.OracleHttpLoadIntegrationTest",
+                       "tests":  1,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  260.518,
+                       "timestamp":  "2026-11-27T14:46:10.628Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                       "tests":  11,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  3.791,
+                       "timestamp":  "2026-11-27T14:50:31.148Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.PracticasApplicationTests",
+                       "tests":  1,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.024,
+                       "timestamp":  "2026-11-27T14:46:09.055Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.repository.ActivityConsultationQueryTest",
+                       "tests":  1,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.119,
+                       "timestamp":  "2026-11-27T14:50:34.940Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.repository.AuditListingQueryTest",
+                       "tests":  1,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.058,
+                       "timestamp":  "2026-11-27T14:50:35.059Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.repository.GeneralAdministratorOracleReadOnlyTest",
+                       "tests":  1,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.716,
+                       "timestamp":  "2026-11-27T14:50:35.118Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.security.ApiRateLimitTest",
+                       "tests":  6,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.318,
+                       "timestamp":  "2026-11-27T14:50:35.839Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                       "tests":  11,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.67,
+                       "timestamp":  "2026-11-27T14:50:36.157Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.security.RequestRateLimiterTest",
+                       "tests":  4,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.013,
+                       "timestamp":  "2026-11-27T14:50:36.827Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                       "tests":  8,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.009,
+                       "timestamp":  "2026-11-27T14:50:36.841Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                       "tests":  10,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.781,
+                       "timestamp":  "2026-11-27T14:50:36.850Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                       "tests":  33,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.344,
+                       "timestamp":  "2026-11-27T14:50:37.631Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                       "tests":  28,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.306,
+                       "timestamp":  "2026-11-27T14:50:37.976Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                       "tests":  8,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.638,
+                       "timestamp":  "2026-11-27T14:50:38.283Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                       "tests":  10,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.255,
+                       "timestamp":  "2026-11-27T14:50:38.921Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                       "tests":  22,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.607,
+                       "timestamp":  "2026-11-27T14:50:39.597Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest",
+                       "tests":  6,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.241,
+                       "timestamp":  "2026-11-27T14:50:40.204Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.holidays.HolidayImportTransactionTest",
+                       "tests":  3,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.109,
+                       "timestamp":  "2026-11-27T14:50:40.446Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationControllerTest",
+                       "tests":  2,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.134,
+                       "timestamp":  "2026-11-27T14:50:40.556Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest",
+                       "tests":  7,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.235,
+                       "timestamp":  "2026-11-27T14:50:40.690Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.PasswordSessionRevocationTest",
+                       "tests":  7,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.127,
+                       "timestamp":  "2026-11-27T14:50:39.176Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.PracticeReportLimitsTest",
+                       "tests":  2,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.253,
+                       "timestamp":  "2026-11-27T14:50:39.303Z"
+                   },
+                   {
+                       "name":  "ec.edu.espe.practicas.service.TutorPendingCountsTest",
+                       "tests":  6,
+                       "skipped":  0,
+                       "failures":  0,
+                       "errors":  0,
+                       "seconds":  0.04,
+                       "timestamp":  "2026-11-27T14:50:39.557Z"
+                   }
+               ],
+    "cases":  [
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "longMultibytePasswordIsRejected()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.04",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "createsAccountGlobalRoleAndAuditWithBoundHashAndCommit()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.427",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "[1] password = \"corta\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.016",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "[2] password = \"            \"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "[3] password = \"\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.01",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "existingInactiveOrActiveAdministratorPreventsInserts()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.004",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "acceptsNormalPasswordAndPreservesWhitespace()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.127",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "sharedUserRulesRejectInvalidNames()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.016",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "duplicateIdentityPreventsInserts()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.004",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest",
+                      "name":  "roleFailureRollsBackAccountAndDoesNotCommit()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.007",
+                      "source":  "TEST-ec.edu.espe.practicas.bootstrap.FirstAdministratorCommandTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.config.PerformanceConfigurationTest",
+                      "name":  "invalidationWaitsForCommit()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.008",
+                      "source":  "TEST-ec.edu.espe.practicas.config.PerformanceConfigurationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.config.PerformanceConfigurationTest",
+                      "name":  "rollbackKeepsPreviousCache()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.config.PerformanceConfigurationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.AsyncExportTest",
+                      "name":  "generationIsDeferredAndStillAuthorizesBeforeExporting()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.147",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.AsyncExportTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.AsyncExportTest",
+                      "name":  "successfulDeferredExportRecordsAudit()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.005",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.AsyncExportTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.AuditPaginationTest",
+                      "name":  "[1] suffix = \"\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.252",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.AuditPaginationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.AuditPaginationTest",
+                      "name":  "[2] suffix = \"/page\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.013",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.AuditPaginationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[1] uri = \"/api/v1/admin/laboratories/0/users/page\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.136",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[2] uri = \"/api/v1/admin/laboratories/1/users/page?search=AB%20CD\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.016",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[3] uri = \"/api/v1/admin/laboratories/1/users/page?search=12345678901\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.013",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "rejectsOversizedFieldsAndMissingEditRoles()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.01",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[1] method = \"POST\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.081",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[2] method = \"PUT\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.04",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "rejectsInvalidNamesEmailAccountTypeAndNullRoles()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "rejectsInvalidRoleWithFriendlyMessage()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.016",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "acceptsTrimmedPassportAccentsAndCompoundNames()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.008",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[1] identification = \"\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[2] identification = \"   \"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.01",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[3] identification = \"12345678901\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.01",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[4] identification = \"AB 123\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.01",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[5] identification = \"\u003cscript\u003e\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.01",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.controller.ManagedUserInputValidationTest",
+                      "name":  "[6] identification = \"123-45\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.controller.ManagedUserInputValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleConcurrentActivitiesIntegrationTest",
+                      "name":  "dosTransaccionesSimultaneasNoSuperanSeisHoras()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.604",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleConcurrentActivitiesIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleHttpLoadIntegrationTest",
+                      "name":  "k6SmokeYCargaGradualTresUsuariosConOracle()",
+                      "state":  "APROBADA",
+                      "seconds":  "258.083",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleHttpLoadIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "feriadoPersistidoEnOracleImpideCrearActividadSinJornada()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.086",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "reasignacionMantieneUnTutorVigenteYDesvinculaSinBorrarHistorial()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.139",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "rechazoCorregidoConservaObservacionYTerminaAceptadoEnOracle()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.209",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "exportacionSeRestringeAlPracticantePropietario()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.055",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "loteQueSuperaSeisHorasNoInsertaNingunaActividadParcial()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.072",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "archivo CSV contiene solo aceptadas y horas legibles",
+                      "state":  "APROBADA",
+                      "seconds":  "0.231",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "archivo PDF contiene solo aceptadas y horas legibles",
+                      "state":  "APROBADA",
+                      "seconds":  "0.295",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "archivo XLSX contiene solo aceptadas y horas legibles",
+                      "state":  "APROBADA",
+                      "seconds":  "0.955",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "archivo DOCX contiene solo aceptadas y horas legibles",
+                      "state":  "APROBADA",
+                      "seconds":  "0.337",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "edicionDeUsuarioMultirrolYDesactivacionPersistenEnOracle()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.104",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest",
+                      "name":  "jornadaRecuperadaSeCierraASeisHorasDentroDelMismoDia()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.072",
+                      "source":  "TEST-ec.edu.espe.practicas.integration.OracleWorkflowIntegrationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.PracticasApplicationTests",
+                      "name":  "contextLoads()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.004",
+                      "source":  "TEST-ec.edu.espe.practicas.PracticasApplicationTests.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.repository.ActivityConsultationQueryTest",
+                      "name":  "newQueriesCompileAgainstOracleDialectAndEntityMappings()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.118",
+                      "source":  "TEST-ec.edu.espe.practicas.repository.ActivityConsultationQueryTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.repository.AuditListingQueryTest",
+                      "name":  "auditListAndCountCompileAgainstOracleDialect()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.057",
+                      "source":  "TEST-ec.edu.espe.practicas.repository.AuditListingQueryTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.repository.GeneralAdministratorOracleReadOnlyTest",
+                      "name":  "globalListingAndCountAgreeWithOracleWithoutLaboratoryScope()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.034",
+                      "source":  "TEST-ec.edu.espe.practicas.repository.GeneralAdministratorOracleReadOnlyTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.ApiRateLimitTest",
+                      "name":  "loginHasStricterIpBudgetBeforeController()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.078",
+                      "source":  "TEST-ec.edu.espe.practicas.security.ApiRateLimitTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.ApiRateLimitTest",
+                      "name":  "invalidAuthenticationStillRequiresJwtAndConsumesIpBudget()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.047",
+                      "source":  "TEST-ec.edu.espe.practicas.security.ApiRateLimitTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.ApiRateLimitTest",
+                      "name":  "userBudgetIsSharedAcrossIpsAndFreshTokens()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.041",
+                      "source":  "TEST-ec.edu.espe.practicas.security.ApiRateLimitTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.ApiRateLimitTest",
+                      "name":  "ipBudgetAppliesAcrossUsersAndCannotBeSpoofedWithHeaders()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.046",
+                      "source":  "TEST-ec.edu.espe.practicas.security.ApiRateLimitTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.ApiRateLimitTest",
+                      "name":  "healthChecksDoNotConsumeApiBudget()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.039",
+                      "source":  "TEST-ec.edu.espe.practicas.security.ApiRateLimitTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.ApiRateLimitTest",
+                      "name":  "asyncDispatchDoesNotConsumeAnotherRequest()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.065",
+                      "source":  "TEST-ec.edu.espe.practicas.security.ApiRateLimitTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "mutationRequiresMatchingCsrfCookieAndHeader()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.152",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "oldBearerAndUnregisteredSignedCookieCannotAuthenticate()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.045",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "activityExtendsIdleButDoesNotReturnATokenOrReviveLogout()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.073",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "loginSetsHttpOnlySecureCookieWithoutLeakingTokenInJson()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.077",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "passwordChangeClearsCookieAndRejectsAllCopiesForThatAccount()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.056",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "replacingLoginRevokesPreviousSession()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.05",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "registryEnforcesAbsoluteExpiryWithoutJwtClockTolerance()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.044",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "loginWithoutCsrfIsRejectedBeforeCheckingCredentials()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.041",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "activityRequiresAuthenticationAndMatchingCsrf()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.042",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "backgroundReadsDoNotKeepAnEightHourTokenAlivePastIdleExpiry()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.042",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.CookieSessionSecurityTest",
+                      "name":  "logoutRevokesEvenCopiedCookieAndRequiresCsrf()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.044",
+                      "source":  "TEST-ec.edu.espe.practicas.security.CookieSessionSecurityTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.RequestRateLimiterTest",
+                      "name":  "concurrentRequestsCannotExceedBudget()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.01",
+                      "source":  "TEST-ec.edu.espe.practicas.security.RequestRateLimiterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.RequestRateLimiterTest",
+                      "name":  "capacityCannotEvictLiveCountersToBypassLimits()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.security.RequestRateLimiterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.RequestRateLimiterTest",
+                      "name":  "resetsAtExpiryAndRejectedRequestsDoNotExtendWindow()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.security.RequestRateLimiterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.RequestRateLimiterTest",
+                      "name":  "proxyHeadersAreOnlyAcceptedFromExplicitTrustedPeers()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.security.RequestRateLimiterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                      "name":  "touchAndGlobalRevocationCannotResurrectASession()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.004",
+                      "source":  "TEST-ec.edu.espe.practicas.security.SessionIdleTimeoutTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                      "name":  "repeatedActivityCannotPassEightHourAbsoluteMaximum()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.security.SessionIdleTimeoutTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                      "name":  "capacityReclaimsIdleExpiredSessionsWithoutEvictingLiveSessions()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.security.SessionIdleTimeoutTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                      "name":  "ordinaryReadsDoNotRenewIdleDeadline()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.security.SessionIdleTimeoutTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                      "name":  "registrationCannotExceedConfiguredLifetimeEvenWithALongerToken()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.security.SessionIdleTimeoutTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                      "name":  "explicitActivityKeepsSessionAfterFifteenMinutes()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.security.SessionIdleTimeoutTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                      "name":  "rejectsInvalidTimeoutConfiguration()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.security.SessionIdleTimeoutTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.security.SessionIdleTimeoutTest",
+                      "name":  "revokedAndUnknownSessionsCannotBeRevivedByActivity()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.security.SessionIdleTimeoutTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "rangeIsDeniedWithoutTraineeRole()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.088",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "nonPagedListAlsoIncludesLatestObservation()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "emptyPageDoesNotQueryReviewsWithAnEmptyInClause()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "httpPageExposesReasonToItsOwner()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.013",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "httpRangeUsesAuthenticatedTraineeEvenIfAnotherIdIsSupplied()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.008",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "explicitFiltersArePreservedAndReversedDatesAreRejected()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "noActivitiesDefaultsBothDatesToServerToday()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "pageContainsRejectionReasonAndLoadsReviewsInOneBatch()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "pendingNewSubmissionDoesNotReuseAnEarlierRejection()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityTraineeConsultationTest",
+                      "name":  "defaultRangeStartsAtFirstActivityAndEndsAtServerToday()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityTraineeConsultationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[1] operation = \"individual\", date = 2026-10-31, reason = \"fines de semana\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[2] operation = \"individual\", date = 2026-11-01, reason = \"fines de semana\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[3] operation = \"individual\", date = 2026-10-09, reason = \"feriado\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[4] operation = \"lote\", date = 2026-10-31, reason = \"fines de semana\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[5] operation = \"lote\", date = 2026-11-01, reason = \"fines de semana\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[6] operation = \"lote\", date = 2026-10-09, reason = \"feriado\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[7] operation = \"borrador\", date = 2026-10-31, reason = \"fines de semana\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[8] operation = \"borrador\", date = 2026-11-01, reason = \"fines de semana\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[9] operation = \"borrador\", date = 2026-10-09, reason = \"feriado\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[10] operation = \"rechazada\", date = 2026-10-31, reason = \"fines de semana\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[11] operation = \"rechazada\", date = 2026-11-01, reason = \"fines de semana\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[12] operation = \"rechazada\", date = 2026-10-09, reason = \"feriado\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[13] operation = \"individual\", date = 2026-11-05, reason = \"fechas futuras\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[14] operation = \"lote\", date = 2026-11-05, reason = \"fechas futuras\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[1] operation = \"individual\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.006",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[2] operation = \"lote\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[3] operation = \"borrador\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[4] operation = \"rechazada\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[1] operation = \"individual\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[2] operation = \"lote\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "creationUsesServerLocalDateRatherThanUtcDate()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[1] operation = \"individual\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[2] operation = \"lote\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[1] operation = \"individual\", date = \"2026-11-01\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.04",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[2] operation = \"lote\", date = \"2026-11-01\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.04",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[3] operation = \"borrador\", date = \"2026-11-01\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.019",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[4] operation = \"individual\", date = \"2026-10-09\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.015",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[5] operation = \"lote\", date = \"2026-10-09\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.019",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[6] operation = \"borrador\", date = \"2026-10-09\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.016",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[7] operation = \"individual\", date = \"2026-11-05\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.019",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[8] operation = \"lote\", date = \"2026-11-05\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.021",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[1] operation = \"borrador\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.ActivityWorkdayValidationTest",
+                      "name":  "[2] operation = \"rechazada\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.ActivityWorkdayValidationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "oldUserCreationPreservesRecordedNameAndReadableRoles()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[1] details = \"\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[2] details = \"Se registró la entrada de Ana Pérez.\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[3] details = \"\\tnombre=Redes\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[4] details = \"nombre1=Redes\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[5] details = \"=Redes\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "semicolonsAndEqualsWithinDescriptionsRemainVisible()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "emptyAndRepeatedFieldsKeepLegacyMeaning()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "oldClosureHasReadableDateTimesAndDoesNotChangeStoredRecord()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "holidayAndDeletedLaboratoryUseRecordedDescriptions()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "missingOrInvalidReferencesDoNotExposeIdsOrFailPage()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[1] whitespace = \" \"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[2] whitespace = \"\\t\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[3] whitespace = \"\\r\\n\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[4] whitespace = \"�\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[5] whitespace = \"\\f\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[6] whitespace = \" \\t\\r\\n\\f \"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "sameDayAdjustmentDoesNotClaimSixHoursWereWorked()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "invalidDateDoesNotBreakOtherEventsOnPage()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "queryKeepsPaginationAndReturnsReadableDetailsWithoutWriting()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.005",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "longDescriptionsWithManyInvalidSeparatorsDoNotPreventPageFormatting()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.018",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "assignmentNamesAreLoadedInBatchesForWholePageIncludingUnlinkAndReassignment()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "newAutomaticClosureStoresHumanMessageAndKeepsSixHourRule()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.126",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[1] format = \"PDF\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[2] format = \"XLSX\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[3] format = \"DOCX\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "[4] format = \"CSV\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.AuditDetailsFormatterTest",
+                      "name":  "unicodeFieldNamesAreRecognizedWithoutAppearingInTheMessage()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.AuditDetailsFormatterTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                      "name":  "rejectsLaboratoryAdministratorBeforeReadingGlobalAccounts()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.119",
+                      "source":  "TEST-ec.edu.espe.practicas.service.GeneralAdministratorServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                      "name":  "laboratoryRoutesCannotBypassLastAdministratorProtection()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.116",
+                      "source":  "TEST-ec.edu.espe.practicas.service.GeneralAdministratorServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                      "name":  "deactivatePreservesAccountAndHistoryButRevokesTargetSessions()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.004",
+                      "source":  "TEST-ec.edu.espe.practicas.service.GeneralAdministratorServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                      "name":  "cannotChangeOwnStatusOrDeactivateLastActiveAdministrator()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.GeneralAdministratorServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                      "name":  "duplicateEmailDoesNotSave()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.GeneralAdministratorServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                      "name":  "globalRoutesRejectTargetWithoutGlobalRole()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.GeneralAdministratorServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                      "name":  "editingPreservesHashAndLaboratoryRoles()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.GeneralAdministratorServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.GeneralAdministratorServiceTest",
+                      "name":  "listsGlobalOnlyAccountsWithoutLaboratoryAndWithoutDuplicates()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.GeneralAdministratorServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "unchangedValuesDoNotCreateAuditOrSaveAgain()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.01",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "httpPutRejectsAnOversizedDescriptionAndDeniedRole()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.037",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "httpPutReturnsTheUpdatedHoliday()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.016",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "requiresGlobalAdministratorAndExistingHoliday()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "[1] json = \"{\\\"date\\\":null,\\\"description\\\":\\\"Nombre\\\"}\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.014",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "[2] json = \"{\\\"date\\\":\\\"2026-12-24\\\",\\\"description\\\":\\\"   \\\"}\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.015",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "[3] json = \"{\\\"date\\\":\\\"24/12/2026\\\",\\\"description\\\":\\\"Nombre\\\"}\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "keepsSameDateWhenChangingOnlyDescription()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.009",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "editsDateAndDescriptionWhileKeepingCreationMetadataAndInactiveState()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.009",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.HolidayEditingTest",
+                      "name":  "duplicateDateDoesNotModifyExistingRecord()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.008",
+                      "source":  "TEST-ec.edu.espe.practicas.service.HolidayEditingTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "responseBodyAlsoHasADeadlineAfterHeadersHaveArrived()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.177",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[1] date = \"2027-01-01\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.024",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[2] date = \"2026-02-30\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.017",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[3] date = \"2026-01-01T00:00:00Z\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.013",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[1] code = 302",
+                      "state":  "APROBADA",
+                      "seconds":  "0.016",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[2] code = 400",
+                      "state":  "APROBADA",
+                      "seconds":  "0.013",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[3] code = 401",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[4] code = 403",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[5] code = 429",
+                      "state":  "APROBADA",
+                      "seconds":  "0.013",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[6] code = 500",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[7] code = 503",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[1] invalid = \"not JSON\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[2] invalid = \"{}\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[3] invalid = \"{\\\"success\\\":false,\\\"data\\\":[]}\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[4] invalid = \"{\\\"success\\\":true,\\\"data\\\":[],\\\"meta\\\":{\\\"country\\\":\\\"EC\\\",\\\"year\\\":2026}}\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "[5] invalid = \"{\\\"success\\\":true,\\\"data\\\":[{}],\\\"meta\\\":{\\\"country\\\":\\\"CO\\\",\\\"year\\\":2026}}\"",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "slowProviderTimesOutInsteadOfBlockingTheApplication()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.159",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "emptyKeyNeverContactsProvider()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.007",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "rejectsWrongYearMetadataAndOversizedDescriptions()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "mergesNationalNamesThatShareTheSameDate()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "readsNationalDatesAndDoesNotCalculateTransfersOrImportObservances()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.009",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest",
+                      "name":  "oversizedBodyIsCancelledBeforeParsing()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.011",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.FeriadosIoClientTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest",
+                      "name":  "missingAdministratorOrWrongYearNeverWrites()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.223",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest",
+                      "name":  "inactiveOrNonGlobalAdministratorCannotOwnAnImport()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest",
+                      "name":  "multipleDatesProduceExactlyOneSummaryEvent()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest",
+                      "name":  "importsOnlyMissingDatesWithoutOverwritingInactiveOrManualRecords()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest",
+                      "name":  "existingDatesAreKeptAndAnnualCompletionIsRecorded()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest",
+                      "name":  "completedYearIsNotReimportedEvenAfterAnEditOrDeletion()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportTransactionTest",
+                      "name":  "failedHolidayWriteRollsBackWithoutRecordingCompletion()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.05",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportTransactionTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportTransactionTest",
+                      "name":  "commitsAuditAndInvalidatesTheListAfterSuccess()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.032",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportTransactionTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidayImportTransactionTest",
+                      "name":  "failedCompletionMarkerAlsoRollsBackAndPreservesCache()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.027",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidayImportTransactionTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationControllerTest",
+                      "name":  "roleDenialHappensBeforeReadingStatus()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.12",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationControllerTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationControllerTest",
+                      "name":  "globalAdministratorSeesStatusWithoutKeysOrAdministratorIds()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.012",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationControllerTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest",
+                      "name":  "newYearEnablesOneNewRequestWithoutReimportingPreviousYear()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest",
+                      "name":  "databaseFailureDoesNotSuppressTheNextAttempt()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest",
+                      "name":  "persistedCompletionPreventsRequestsAfterRestartAndManualChanges()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.0",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest",
+                      "name":  "failureDoesNotMarkTheYearCompletedAndCanRecoverOnAnotherStartup()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest",
+                      "name":  "fetchesOnlyTheLocalCurrentYearAndOnlyOnceInThisInstance()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest",
+                      "name":  "concurrentRunsDoNotMultiplyRequests()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.004",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest",
+                      "name":  "disabledOrMissingConfigurationNeverFetchesOrWrites()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.holidays.HolidaySynchronizationServiceTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PasswordSessionRevocationTest",
+                      "name":  "globalPasswordResetRejectsSelfAndNonGlobalAccounts()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PasswordSessionRevocationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PasswordSessionRevocationTest",
+                      "name":  "ownChangeRevokesEverySessionOnlyAfterCommit()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PasswordSessionRevocationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PasswordSessionRevocationTest",
+                      "name":  "wrongPasswordDoesNotRevokeOrSave()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PasswordSessionRevocationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PasswordSessionRevocationTest",
+                      "name":  "auditFailureDoesNotScheduleRevocation()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PasswordSessionRevocationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PasswordSessionRevocationTest",
+                      "name":  "resetsGlobalAdministratorWithoutLaboratory()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.003",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PasswordSessionRevocationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PasswordSessionRevocationTest",
+                      "name":  "administratorResetRevokesOnlyTargetAndKeepsMandatoryPasswordChange()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.106",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PasswordSessionRevocationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PasswordSessionRevocationTest",
+                      "name":  "rollbackKeepsExistingSessions()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PasswordSessionRevocationTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PracticeReportLimitsTest",
+                      "name":  "splitsLargeOracleInListsIntoBatches()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.13",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PracticeReportLimitsTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.PracticeReportLimitsTest",
+                      "name":  "refusesOversizedReportInsteadOfReturningPartialTotals()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.122",
+                      "source":  "TEST-ec.edu.espe.practicas.service.PracticeReportLimitsTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.TutorPendingCountsTest",
+                      "name":  "otherRolesCannotReadTutorCounts()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.014",
+                      "source":  "TEST-ec.edu.espe.practicas.service.TutorPendingCountsTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.TutorPendingCountsTest",
+                      "name":  "aggregatesAllTraineesInOneQueryWithoutLoadingActivities()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.002",
+                      "source":  "TEST-ec.edu.espe.practicas.service.TutorPendingCountsTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.TutorPendingCountsTest",
+                      "name":  "noPendingActivitiesReturnsZeroAndAnEmptyBreakdown()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.TutorPendingCountsTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.TutorPendingCountsTest",
+                      "name":  "httpOnlyUsesAuthenticatedTutorAndReturnsBothCounters()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.018",
+                      "source":  "TEST-ec.edu.espe.practicas.service.TutorPendingCountsTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.TutorPendingCountsTest",
+                      "name":  "countsAreRecalculatedAfterReviewsInsteadOfBeingCached()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.TutorPendingCountsTest.xml"
+                  },
+                  {
+                      "suite":  "ec.edu.espe.practicas.service.TutorPendingCountsTest",
+                      "name":  "totalSupportsLargeCountsWithoutIntegerOverflow()",
+                      "state":  "APROBADA",
+                      "seconds":  "0.001",
+                      "source":  "TEST-ec.edu.espe.practicas.service.TutorPendingCountsTest.xml"
+                  }
+              ]
+}

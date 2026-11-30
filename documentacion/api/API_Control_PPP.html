@@ -1,0 +1,4227 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>API Control PPP</title><style>body{font:18px/1.6 system-ui;max-width:1100px;margin:auto;padding:24px;color:#202b22}h1,h2,h3{color:#3c7e40}code,pre{font:15px/1.5 monospace}pre{white-space:pre-wrap;background:#f1f2f1;padding:16px;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid #aaa;padding:10px;text-align:left}th{background:#3c7e40;color:white}details{border:1px solid #ddd;padding:14px;margin:14px 0}summary{cursor:pointer;font-weight:bold}a{color:#3c7e40}</style><h1>Especificación de la API Control PPP</h1><p>Distribución Control_PPP. Versión 1.0.0. Documento autónomo, sin conexión a servicios externos. Importar <a href="openapi.yaml">openapi.yaml</a> o <a href="openapi.json">openapi.json</a> en Swagger Editor o Postman para explorar el contrato. No se instala Swagger en producción.</p><h2>Acceso y convenciones</h2><p>Contrato del proyecto Control_PPP. Fechas de API: yyyy-MM-dd; la interfaz muestra dd/MM/yyyy. Antes de POST/PUT/PATCH/DELETE: GET /api/v1/auth/csrf, conservar cookies y enviar X-XSRF-TOKEN con el valor vigente de XSRF-TOKEN (renovado al iniciar/cerrar sesión). Sesión PPP_SESSION HttpOnly; no usar Bearer. La API no expone autorregistro ni envío de correo. Los errores de filtros de seguridad pueden no tener cuerpo ProblemDetail. Límites por defecto: 300 solicitudes/IP, 120/usuario y 10 intentos de login/IP cada 60 segundos, configurables. El contrato no implica pruebas HTTP reales ni aprobación de usuario.</p><p>El contrato de errores del controlador utiliza application/problem+json. Los filtros de seguridad pueden devolver cuerpos diferentes o vacíos. La paginación comienza en 0; tamaño predeterminado: 15. El servidor controla el ámbito aunque se modifiquen parámetros en el navegador.</p><h2>Ejemplo de sesión</h2><p>Desde el navegador de la aplicación, primero obtiene CSRF y después inicia sesión. Ejemplo para consola de desarrollo en el mismo origen, con una cuenta de pruebas creada previamente:</p><pre>await fetch(&#39;/api/v1/auth/csrf&#39;, { credentials: &#39;same-origin&#39; });
+const csrf = () =&gt; decodeURIComponent(document.cookie.split(&#39;; &#39;).find(c =&gt; c.startsWith(&#39;XSRF-TOKEN=&#39;))?.slice(11) ?? &#39;&#39;);
+const result = await fetch(&#39;/api/v1/auth/login&#39;, {
+  method: &#39;POST&#39;, credentials: &#39;same-origin&#39;,
+  headers: { &#39;Content-Type&#39;: &#39;application/json&#39;, &#39;X-XSRF-TOKEN&#39;: csrf() },
+  body: JSON.stringify({ email: &#39;prueba@example.invalid&#39;, password: &#39;&lt;contraseña de la cuenta de pruebas&gt;&#39; })
+});
+// El login rota CSRF: volver a leer la cookie antes de la siguiente escritura.
+// No guardar el JWT ni la contraseña en localStorage.</pre><p>Este ejemplo no crea una cuenta predeterminada ni contiene credenciales válidas. HttpOnly impide leer PPP_SESSION desde JavaScript.</p><h2>Activity</h2><details><summary>GET /api/v1/activities</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_listActivities</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/ActivityResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>POST /api/v1/activities</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_createDraft</code></p><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ActivityRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;201&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ActivityResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/activities/date-range</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_activityDateRange</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ActivityDateRange&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/activities/page</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_listActivitiesPage</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/ActivityResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/activities/pending</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_listPendingForTrainee</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/ActivityResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>POST /api/v1/activities/batch</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_createDrafts</code></p><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ActivityBatchRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;201&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/ActivityResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>PUT /api/v1/activities/{activityId}</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_updateDraft</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>activityId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ActivityRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ActivityResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>DELETE /api/v1/activities/{activityId}</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_deleteDraft</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>activityId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;Operación completada sin cuerpo.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>POST /api/v1/activities/{activityId}/submissions</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_submit</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>activityId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;201&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ActivitySubmissionResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/tutor/submissions/pending</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_listPending</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/ActivitySubmissionResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/tutor/pending-counts</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_pendingCounts</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/TutorPendingCountsResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/tutor/trainees</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_listAssignedTrainees</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/TutorTraineeResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/tutor/trainees/page</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_listAssignedTraineesPage</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>search</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;string&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/TutorTraineeResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/tutor/trainees/{traineeId}/activities</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_listTraineeActivities</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>traineeId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/TutorTraineeActivitiesResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>GET /api/v1/tutor/trainees/{traineeId}/activities/page</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_listTraineeActivitiesPage</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>traineeId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/TutorTraineeActivitiesPageResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><details><summary>POST /api/v1/tutor/submissions/{submissionId}/review</summary><p>PRACTICANTE: solo actividades propias. TUTOR_ESPE: solo practicantes asignados. Creación sin fechas futuras; no fines de semana ni feriados activos; máximo conjunto de 6 horas al día. Se permite editar borradores de otras fechas. Rechazo requiere observación.</p><p>Identificador: <code>Activity_review</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>submissionId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ReviewRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ActivityReviewResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityController.java</p></details><h2>ActivityReport</h2><details><summary>GET /api/v1/reports/trainees/{traineeId}/bitacora</summary><p>Solo PRACTICANTE propietario. Exporta únicamente actividades aceptadas por tutor ESPE. Procesamiento asíncrono con respuesta HTTP directa; no crea un trabajo consultable. Rango máximo de diferencia 366 días y máximo 10000 actividades.</p><p>Identificador: <code>ActivityReport_exportBitacora</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>traineeId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>format</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;default&quot;:&quot;csv&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;text/csv&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;binary&quot;
+        }
+      },
+      &quot;application/pdf&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;binary&quot;
+        }
+      },
+      &quot;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;binary&quot;
+        }
+      },
+      &quot;application/vnd.openxmlformats-officedocument.wordprocessingml.document&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;binary&quot;
+        }
+      }
+    },
+    &quot;headers&quot;: {
+      &quot;Content-Disposition&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;description&quot;: &quot;attachment; filename=\&quot;bitacora_...\&quot;&quot;
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  },
+  &quot;503&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unavailable&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityReportController.java</p></details><details><summary>GET /api/v1/reports/trainees/{traineeId}/bitacora.csv</summary><p>Solo PRACTICANTE propietario. Exporta únicamente actividades aceptadas por tutor ESPE. Procesamiento asíncrono con respuesta HTTP directa; no crea un trabajo consultable. Rango máximo de diferencia 366 días y máximo 10000 actividades.</p><p>Identificador: <code>ActivityReport_exportCsv</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>traineeId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;text/csv&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;binary&quot;
+        }
+      }
+    },
+    &quot;headers&quot;: {
+      &quot;Content-Disposition&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;description&quot;: &quot;attachment; filename=\&quot;bitacora_...\&quot;&quot;
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  },
+  &quot;503&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unavailable&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/ActivityReportController.java</p></details><h2>AssignmentAdministration</h2><details><summary>GET /api/v1/admin/laboratories/{laboratoryId}/assignments</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO en su laboratorio. Solo un tutor activo por practicante. Desvinculación conserva historial.</p><p>Identificador: <code>AssignmentAdministration_listAssignments</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/AssignmentResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AssignmentAdministrationController.java</p></details><details><summary>POST /api/v1/admin/laboratories/{laboratoryId}/assignments</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO en su laboratorio. Solo un tutor activo por practicante. Desvinculación conserva historial.</p><p>Identificador: <code>AssignmentAdministration_assignTutor</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/AssignmentRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;201&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/AssignmentResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AssignmentAdministrationController.java</p></details><details><summary>GET /api/v1/admin/laboratories/{laboratoryId}/assignments/page</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO en su laboratorio. Solo un tutor activo por practicante. Desvinculación conserva historial.</p><p>Identificador: <code>AssignmentAdministration_listAssignmentsPage</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>search</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;string&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/AssignmentResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AssignmentAdministrationController.java</p></details><details><summary>DELETE /api/v1/admin/laboratories/{laboratoryId}/assignments/{assignmentId}</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO en su laboratorio. Solo un tutor activo por practicante. Desvinculación conserva historial.</p><p>Identificador: <code>AssignmentAdministration_unlinkTutor</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>assignmentId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;Operación completada sin cuerpo.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AssignmentAdministrationController.java</p></details><h2>Attendance</h2><details><summary>POST /api/v1/attendance/check-in</summary><p>PRACTICANTE: jornada propia, hora del servidor, cierre automático a las 6 horas dentro del mismo día.</p><p>Identificador: <code>Attendance_checkIn</code></p><h3>Respuestas</h3><pre>{
+  &quot;201&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/AttendanceResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AttendanceController.java</p></details><details><summary>POST /api/v1/attendance/check-out</summary><p>PRACTICANTE: jornada propia, hora del servidor, cierre automático a las 6 horas dentro del mismo día.</p><p>Identificador: <code>Attendance_checkOut</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/AttendanceResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AttendanceController.java</p></details><details><summary>GET /api/v1/attendance/today</summary><p>PRACTICANTE: jornada propia, hora del servidor, cierre automático a las 6 horas dentro del mismo día.</p><p>Identificador: <code>Attendance_today</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/AttendanceResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;No existe jornada para el día actual.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AttendanceController.java</p></details><details><summary>GET /api/v1/attendance/history</summary><p>PRACTICANTE: jornada propia, hora del servidor, cierre automático a las 6 horas dentro del mismo día.</p><p>Identificador: <code>Attendance_history</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/AttendanceResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AttendanceController.java</p></details><details><summary>GET /api/v1/attendance/history/page</summary><p>PRACTICANTE: jornada propia, hora del servidor, cierre automático a las 6 horas dentro del mismo día.</p><p>Identificador: <code>Attendance_historyPage</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/AttendanceResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AttendanceController.java</p></details><h2>Audit</h2><details><summary>GET /api/v1/admin/audit-logs</summary><p>Solo ADMIN_GENERAL. Consulta paginada obligatoriamente acotada por fechas.</p><p>Identificador: <code>Audit_listPageroot</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/AuditLogResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AuditController.java</p></details><details><summary>GET /api/v1/admin/audit-logs/page</summary><p>Solo ADMIN_GENERAL. Consulta paginada obligatoriamente acotada por fechas.</p><p>Identificador: <code>Audit_listPage_page</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/AuditLogResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AuditController.java</p></details><h2>Authentication</h2><details><summary>POST /api/v1/auth/login</summary><p>Sesión local mediante cookie HttpOnly. Consultar /csrf antes de escribir. No se devuelve el JWT al navegador. Cambio de contraseña cierra la sesión.</p><p>Identificador: <code>Authentication_login</code></p><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/LoginRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/SessionResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AuthenticationController.java</p></details><details><summary>GET /api/v1/auth/csrf</summary><p>Sesión local mediante cookie HttpOnly. Consultar /csrf antes de escribir. No se devuelve el JWT al navegador. Cambio de contraseña cierra la sesión.</p><p>Identificador: <code>Authentication_csrf</code></p><h3>Respuestas</h3><pre>{
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;Operación completada sin cuerpo.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AuthenticationController.java</p></details><details><summary>GET /api/v1/auth/session</summary><p>Sesión local mediante cookie HttpOnly. Consultar /csrf antes de escribir. No se devuelve el JWT al navegador. Cambio de contraseña cierra la sesión.</p><p>Identificador: <code>Authentication_session</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/SessionResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AuthenticationController.java</p></details><details><summary>POST /api/v1/auth/logout</summary><p>Sesión local mediante cookie HttpOnly. Consultar /csrf antes de escribir. No se devuelve el JWT al navegador. Cambio de contraseña cierra la sesión.</p><p>Identificador: <code>Authentication_logout</code></p><h3>Respuestas</h3><pre>{
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;Operación completada sin cuerpo.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AuthenticationController.java</p></details><details><summary>POST /api/v1/auth/activity</summary><p>Sesión local mediante cookie HttpOnly. Consultar /csrf antes de escribir. No se devuelve el JWT al navegador. Cambio de contraseña cierra la sesión.</p><p>Identificador: <code>Authentication_activity</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/SessionActivityResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AuthenticationController.java</p></details><details><summary>POST /api/v1/auth/password/change</summary><p>Sesión local mediante cookie HttpOnly. Consultar /csrf antes de escribir. No se devuelve el JWT al navegador. Cambio de contraseña cierra la sesión.</p><p>Identificador: <code>Authentication_changePassword</code></p><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ChangePasswordRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/PasswordChangeResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/AuthenticationController.java</p></details><h2>GeneralAdministrator</h2><details><summary>GET /api/v1/admin/general-administrators/page</summary><p>Solo ADMIN_GENERAL. Desactivación conserva historial; se protege al último administrador y la propia cuenta según las reglas del servicio.</p><p>Identificador: <code>GeneralAdministrator_list</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>search</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;string&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/ManagedUserResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/GeneralAdministratorController.java</p></details><details><summary>PUT /api/v1/admin/general-administrators/{id}</summary><p>Solo ADMIN_GENERAL. Desactivación conserva historial; se protege al último administrador y la propia cuenta según las reglas del servicio.</p><p>Identificador: <code>GeneralAdministrator_update</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>id</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/UpdateGeneralAdministratorRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ManagedUserResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/GeneralAdministratorController.java</p></details><details><summary>PATCH /api/v1/admin/general-administrators/{id}/status</summary><p>Solo ADMIN_GENERAL. Desactivación conserva historial; se protege al último administrador y la propia cuenta según las reglas del servicio.</p><p>Identificador: <code>GeneralAdministrator_status</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>id</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/UserStatusRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ManagedUserResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/GeneralAdministratorController.java</p></details><details><summary>PUT /api/v1/admin/general-administrators/{id}/password</summary><p>Solo ADMIN_GENERAL. Desactivación conserva historial; se protege al último administrador y la propia cuenta según las reglas del servicio.</p><p>Identificador: <code>GeneralAdministrator_reset</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>id</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ResetLocalPasswordRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;Operación completada sin cuerpo.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/GeneralAdministratorController.java</p></details><h2>HolidayAdministration</h2><details><summary>GET /api/v1/admin/holidays</summary><p>Solo ADMIN_GENERAL. Feriados persistidos en Oracle; edición y eliminación requieren CSRF.</p><p>Identificador: <code>HolidayAdministration_listHolidays</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/HolidayResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/HolidayAdministrationController.java</p></details><details><summary>POST /api/v1/admin/holidays</summary><p>Solo ADMIN_GENERAL. Feriados persistidos en Oracle; edición y eliminación requieren CSRF.</p><p>Identificador: <code>HolidayAdministration_createHoliday</code></p><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/HolidayRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;201&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/HolidayResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/HolidayAdministrationController.java</p></details><details><summary>GET /api/v1/admin/holidays/page</summary><p>Solo ADMIN_GENERAL. Feriados persistidos en Oracle; edición y eliminación requieren CSRF.</p><p>Identificador: <code>HolidayAdministration_listHolidaysPage</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/HolidayResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/HolidayAdministrationController.java</p></details><details><summary>PUT /api/v1/admin/holidays/{holidayId}</summary><p>Solo ADMIN_GENERAL. Feriados persistidos en Oracle; edición y eliminación requieren CSRF.</p><p>Identificador: <code>HolidayAdministration_updateHoliday</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>holidayId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/HolidayRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/HolidayResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/HolidayAdministrationController.java</p></details><details><summary>DELETE /api/v1/admin/holidays/{holidayId}</summary><p>Solo ADMIN_GENERAL. Feriados persistidos en Oracle; edición y eliminación requieren CSRF.</p><p>Identificador: <code>HolidayAdministration_deleteHoliday</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>holidayId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;Operación completada sin cuerpo.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/HolidayAdministrationController.java</p></details><details><summary>PATCH /api/v1/admin/holidays/{holidayId}/status</summary><p>Solo ADMIN_GENERAL. Feriados persistidos en Oracle; edición y eliminación requieren CSRF.</p><p>Identificador: <code>HolidayAdministration_updateStatus</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>holidayId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/HolidayStatusRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/HolidayResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/HolidayAdministrationController.java</p></details><h2>HolidaySynchronization</h2><details><summary>GET /api/v1/admin/holidays/synchronization</summary><p>Solo ADMIN_GENERAL. Consulta el estado de sincronización anual; este GET no fuerza una nueva importación.</p><p>Identificador: <code>HolidaySynchronization_status</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/HolidaySynchronizationStatus&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/HolidaySynchronizationController.java</p></details><h2>LaboratoryAdministration</h2><details><summary>GET /api/v1/admin/laboratories</summary><p>Administración: ADMIN_GENERAL. /accessible devuelve los laboratorios permitidos al usuario autenticado.</p><p>Identificador: <code>LaboratoryAdministration_listLaboratories</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/LaboratorySummaryResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/LaboratoryAdministrationController.java</p></details><details><summary>POST /api/v1/admin/laboratories</summary><p>Administración: ADMIN_GENERAL. /accessible devuelve los laboratorios permitidos al usuario autenticado.</p><p>Identificador: <code>LaboratoryAdministration_createLaboratory</code></p><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/LaboratoryRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;201&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/LaboratorySummaryResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/LaboratoryAdministrationController.java</p></details><details><summary>GET /api/v1/admin/laboratories/page</summary><p>Administración: ADMIN_GENERAL. /accessible devuelve los laboratorios permitidos al usuario autenticado.</p><p>Identificador: <code>LaboratoryAdministration_listLaboratoriesPage</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/LaboratorySummaryResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/LaboratoryAdministrationController.java</p></details><details><summary>GET /api/v1/admin/laboratories/accessible</summary><p>Administración: ADMIN_GENERAL. /accessible devuelve los laboratorios permitidos al usuario autenticado.</p><p>Identificador: <code>LaboratoryAdministration_listAccessibleLaboratories</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/LaboratorySummaryResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/LaboratoryAdministrationController.java</p></details><details><summary>PUT /api/v1/admin/laboratories/{laboratoryId}</summary><p>Administración: ADMIN_GENERAL. /accessible devuelve los laboratorios permitidos al usuario autenticado.</p><p>Identificador: <code>LaboratoryAdministration_updateLaboratory</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/LaboratoryRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/LaboratorySummaryResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/LaboratoryAdministrationController.java</p></details><details><summary>DELETE /api/v1/admin/laboratories/{laboratoryId}</summary><p>Administración: ADMIN_GENERAL. /accessible devuelve los laboratorios permitidos al usuario autenticado.</p><p>Identificador: <code>LaboratoryAdministration_deleteLaboratory</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;Operación completada sin cuerpo.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/LaboratoryAdministrationController.java</p></details><h2>PracticeReport</h2><details><summary>GET /api/v1/reports/practice/scope</summary><p>Consulta asíncrona. ADMIN_GENERAL: ámbito general; ADMIN_LABORATORIO: laboratorio asignado; TUTOR_ESPE: practicantes asignados; PRACTICANTE: datos propios.</p><p>Identificador: <code>PracticeReport_scope</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ReportScopeResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/PracticeReportController.java</p></details><details><summary>GET /api/v1/reports/practice</summary><p>Consulta asíncrona. ADMIN_GENERAL: ámbito general; ADMIN_LABORATORIO: laboratorio asignado; TUTOR_ESPE: practicantes asignados; PRACTICANTE: datos propios.</p><p>Identificador: <code>PracticeReport_report</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>from</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>to</td><td>query</td><td>true</td><td><code>{&quot;type&quot;:&quot;string&quot;,&quot;format&quot;:&quot;date&quot;}</code></td></tr><tr><td>laboratoryId</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>traineeId</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/PracticeReportResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  },
+  &quot;503&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unavailable&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/PracticeReportController.java</p></details><h2>UserAdministration</h2><details><summary>GET /api/v1/admin/laboratories/{laboratoryId}/users</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO dentro de su ámbito. PRACTICANTE es incompatible con otros roles. La cuenta LOCAL no obliga a elegir PRACTICANTE.</p><p>Identificador: <code>UserAdministration_listUsers</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/ManagedUserResponse&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/UserAdministrationController.java</p></details><details><summary>POST /api/v1/admin/laboratories/{laboratoryId}/users</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO dentro de su ámbito. PRACTICANTE es incompatible con otros roles. La cuenta LOCAL no obliga a elegir PRACTICANTE.</p><p>Identificador: <code>UserAdministration_createUser</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/CreateManagedUserRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;201&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ManagedUserResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/UserAdministrationController.java</p></details><details><summary>GET /api/v1/admin/laboratories/{laboratoryId}/users/page</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO dentro de su ámbito. PRACTICANTE es incompatible con otros roles. La cuenta LOCAL no obliga a elegir PRACTICANTE.</p><p>Identificador: <code>UserAdministration_listUsersPage</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>search</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;string&quot;}</code></td></tr><tr><td>page</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:0}</code></td></tr><tr><td>size</td><td>query</td><td>false</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int32&quot;,&quot;default&quot;:15}</code></td></tr></table><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/ManagedUserResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/UserAdministrationController.java</p></details><details><summary>PUT /api/v1/admin/laboratories/{laboratoryId}/users/{userId}</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO dentro de su ámbito. PRACTICANTE es incompatible con otros roles. La cuenta LOCAL no obliga a elegir PRACTICANTE.</p><p>Identificador: <code>UserAdministration_updateUser</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>userId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/UpdateManagedUserRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ManagedUserResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/UserAdministrationController.java</p></details><details><summary>PATCH /api/v1/admin/laboratories/{laboratoryId}/users/{userId}/status</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO dentro de su ámbito. PRACTICANTE es incompatible con otros roles. La cuenta LOCAL no obliga a elegir PRACTICANTE.</p><p>Identificador: <code>UserAdministration_updateUserStatus</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>userId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/UserStatusRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Operación completada.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;$ref&quot;: &quot;#/components/schemas/ManagedUserResponse&quot;
+        }
+      }
+    }
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/UserAdministrationController.java</p></details><details><summary>PUT /api/v1/admin/laboratories/{laboratoryId}/users/{userId}/password</summary><p>ADMIN_GENERAL o ADMIN_LABORATORIO dentro de su ámbito. PRACTICANTE es incompatible con otros roles. La cuenta LOCAL no obliga a elegir PRACTICANTE.</p><p>Identificador: <code>UserAdministration_resetLocalPassword</code></p><table><tr><th>Parámetro</th><th>Ubicación</th><th>Obligatorio</th><th>Tipo y restricciones</th></tr><tr><td>laboratoryId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr><tr><td>userId</td><td>path</td><td>true</td><td><code>{&quot;type&quot;:&quot;integer&quot;,&quot;format&quot;:&quot;int64&quot;}</code></td></tr></table><h3>Cuerpo JSON</h3><pre>{
+  &quot;$ref&quot;: &quot;#/components/schemas/ResetLocalPasswordRequest&quot;
+}</pre><h3>Respuestas</h3><pre>{
+  &quot;204&quot;: {
+    &quot;description&quot;: &quot;Operación completada sin cuerpo.&quot;
+  },
+  &quot;400&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BadRequest&quot;
+  },
+  &quot;401&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Unauthorized&quot;
+  },
+  &quot;403&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Forbidden&quot;
+  },
+  &quot;404&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/NotFound&quot;
+  },
+  &quot;409&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/Conflict&quot;
+  },
+  &quot;422&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/BusinessRule&quot;
+  },
+  &quot;429&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/RateLimit&quot;
+  },
+  &quot;500&quot;: {
+    &quot;$ref&quot;: &quot;#/components/responses/InternalError&quot;
+  }
+}</pre><p>Fuente: Backend/src/main/java/ec/edu/espe/practicas/controller/UserAdministrationController.java</p></details><h2>Health</h2><details><summary>GET /actuator/health</summary><p></p><p>Identificador: <code>health</code></p><h3>Respuestas</h3><pre>{
+  &quot;200&quot;: {
+    &quot;description&quot;: &quot;Servicio disponible.&quot;,
+    &quot;content&quot;: {
+      &quot;application/json&quot;: {
+        &quot;schema&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;status&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          }
+        },
+        &quot;example&quot;: {
+          &quot;status&quot;: &quot;UP&quot;
+        }
+      }
+    }
+  },
+  &quot;503&quot;: {
+    &quot;description&quot;: &quot;Servicio no disponible.&quot;
+  }
+}</pre><p>Fuente: </p></details><h2>Modelos de datos</h2><details id="AccountType"><summary>AccountType</summary><pre>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;enum&quot;: [
+    &quot;INSTITUTIONAL&quot;,
+    &quot;LOCAL&quot;
+  ]
+}</pre></details><details id="ActivityStatus"><summary>ActivityStatus</summary><pre>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;enum&quot;: [
+    &quot;BORRADOR&quot;,
+    &quot;ENVIADA&quot;,
+    &quot;ACEPTADA&quot;,
+    &quot;RECHAZADA&quot;
+  ]
+}</pre></details><details id="ReviewDecision"><summary>ReviewDecision</summary><pre>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;enum&quot;: [
+    &quot;ACEPTADA&quot;,
+    &quot;RECHAZADA&quot;
+  ]
+}</pre></details><details id="RoleName"><summary>RoleName</summary><pre>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;enum&quot;: [
+    &quot;PRACTICANTE&quot;,
+    &quot;TUTOR_ESPE&quot;,
+    &quot;ADMIN_LABORATORIO&quot;,
+    &quot;ADMIN_GENERAL&quot;
+  ]
+}</pre></details><details id="ActivityBatchRequest"><summary>ActivityBatchRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;date&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;date&quot;
+    },
+    &quot;activities&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ActivityDraftRequest&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;date&quot;,
+    &quot;activities&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;date&quot;: &quot;2026-11-27&quot;,
+    &quot;activities&quot;: [
+      {
+        &quot;description&quot;: &quot;Análisis de requisitos&quot;,
+        &quot;durationHours&quot;: 2
+      },
+      {
+        &quot;description&quot;: &quot;Pruebas de formularios&quot;,
+        &quot;durationHours&quot;: 4
+      }
+    ]
+  }
+}</pre></details><details id="ActivityDateRange"><summary>ActivityDateRange</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;from&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;to&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="ActivityDraftRequest"><summary>ActivityDraftRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;description&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 1000
+    },
+    &quot;durationHours&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;minimum&quot;: 0.01,
+      &quot;maximum&quot;: 6
+    }
+  },
+  &quot;required&quot;: [
+    &quot;description&quot;,
+    &quot;durationHours&quot;
+  ]
+}</pre></details><details id="ActivityRequest"><summary>ActivityRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;date&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;date&quot;
+    },
+    &quot;description&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1
+    },
+    &quot;durationHours&quot;: {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;minimum&quot;: 0.01,
+      &quot;maximum&quot;: 6
+    }
+  },
+  &quot;required&quot;: [
+    &quot;date&quot;,
+    &quot;description&quot;,
+    &quot;durationHours&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;date&quot;: &quot;2026-11-27&quot;,
+    &quot;description&quot;: &quot;Preparar las pruebas de consulta de actividades.&quot;,
+    &quot;durationHours&quot;: 2
+  }
+}</pre></details><details id="ActivityResponse"><summary>ActivityResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;date&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;description&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;durationHours&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;status&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/ActivityStatus&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;lastSubmittedAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;observation&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;reviewedAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="ActivityReviewResponse"><summary>ActivityReviewResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;submissionId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;decision&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/ReviewDecision&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;observation&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;reviewedAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="ActivityReviewSummary"><summary>ActivityReviewSummary</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;activityId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;observation&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;reviewedAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="ActivitySubmissionResponse"><summary>ActivitySubmissionResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;activityId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;traineeId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;traineeName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;activityDate&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;description&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;durationHours&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;submissionNumber&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int32&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;submittedAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="AssignmentRequest"><summary>AssignmentRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;traineeId&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int64&quot;,
+      &quot;minimum&quot;: 1
+    },
+    &quot;tutorId&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int64&quot;,
+      &quot;minimum&quot;: 1
+    }
+  },
+  &quot;required&quot;: [
+    &quot;traineeId&quot;,
+    &quot;tutorId&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;traineeId&quot;: 3,
+    &quot;tutorId&quot;: 6
+  }
+}</pre></details><details id="AssignmentResponse"><summary>AssignmentResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;traineeId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;traineeName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;tutorId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;tutorName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;laboratoryId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;laboratoryName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;assignedById&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;assignedAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;current&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;current&quot;
+  ]
+}</pre></details><details id="AttendanceResponse"><summary>AttendanceResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;date&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;checkIn&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;checkOut&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="AuditLogResponse"><summary>AuditLogResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;actorId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;actorName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;action&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;entityName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;entityId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;occurredAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;details&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="ChangePasswordRequest"><summary>ChangePasswordRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;currentPassword&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;writeOnly&quot;: true,
+      &quot;description&quot;: &quot;Contraseña normal enviada únicamente por HTTPS. No registrar ni persistir en el cliente.&quot;
+    },
+    &quot;newPassword&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;writeOnly&quot;: true,
+      &quot;description&quot;: &quot;Contraseña normal enviada únicamente por HTTPS. No registrar ni persistir en el cliente.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;currentPassword&quot;,
+    &quot;newPassword&quot;
+  ]
+}</pre></details><details id="CreateManagedUserRequest"><summary>CreateManagedUserRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;nationalId&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;description&quot;: &quot;Entre 1 y 10 letras ASCII o números; sin espacios.&quot;,
+      &quot;maxLength&quot;: 10
+    },
+    &quot;firstName&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 100
+    },
+    &quot;lastName&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 100
+    },
+    &quot;email&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 150,
+      &quot;format&quot;: &quot;email&quot;
+    },
+    &quot;role&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/RoleName&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;localAccount&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;password&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;writeOnly&quot;: true,
+      &quot;description&quot;: &quot;Contraseña normal enviada únicamente por HTTPS. No registrar ni persistir en el cliente. Obligatoria para LOCAL: mínimo 12 caracteres y máximo 72 bytes UTF-8; para INSTITUTIONAL no enviar contraseña.&quot;
+    },
+    &quot;roles&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/RoleName&quot;
+          },
+          &quot;maxItems&quot;: 4
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Máximo cuatro roles. PRACTICANTE es exclusivo; los otros pueden combinarse dentro de permisos del administrador.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;nationalId&quot;,
+    &quot;firstName&quot;,
+    &quot;lastName&quot;,
+    &quot;email&quot;,
+    &quot;localAccount&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;nationalId&quot;: &quot;PRUEBA001&quot;,
+    &quot;firstName&quot;: &quot;Ana&quot;,
+    &quot;lastName&quot;: &quot;Pérez&quot;,
+    &quot;email&quot;: &quot;ana@example.invalid&quot;,
+    &quot;localAccount&quot;: true,
+    &quot;password&quot;: &quot;Clave-ficticia-2026&quot;,
+    &quot;roles&quot;: [
+      &quot;PRACTICANTE&quot;
+    ]
+  }
+}</pre></details><details id="HolidayRequest"><summary>HolidayRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;date&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;date&quot;
+    },
+    &quot;description&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 150
+    }
+  },
+  &quot;required&quot;: [
+    &quot;date&quot;,
+    &quot;description&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;date&quot;: &quot;2027-01-01&quot;,
+    &quot;description&quot;: &quot;Año Nuevo&quot;
+  }
+}</pre></details><details id="HolidayResponse"><summary>HolidayResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;date&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;description&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;active&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;registeredById&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;registeredByName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;registeredAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;active&quot;
+  ]
+}</pre></details><details id="HolidayStatusRequest"><summary>HolidayStatusRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;active&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;active&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;active&quot;: true
+  }
+}</pre></details><details id="HolidaySynchronizationStatus"><summary>HolidaySynchronizationStatus</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;state&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;lastAttempt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date-time&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;lastSuccess&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date-time&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;added&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int32&quot;
+    },
+    &quot;message&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;added&quot;
+  ]
+}</pre></details><details id="LaboratoryRequest"><summary>LaboratoryRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 100
+    },
+    &quot;location&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;maxLength&quot;: 150
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;name&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;name&quot;: &quot;Laboratorio de pruebas&quot;
+  }
+}</pre></details><details id="LaboratorySummaryResponse"><summary>LaboratorySummaryResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;location&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="LoginRequest"><summary>LoginRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;email&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;format&quot;: &quot;email&quot;
+    },
+    &quot;password&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;writeOnly&quot;: true,
+      &quot;description&quot;: &quot;Contraseña normal enviada únicamente por HTTPS. No registrar ni persistir en el cliente.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;email&quot;,
+    &quot;password&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;email&quot;: &quot;prueba@example.invalid&quot;,
+    &quot;password&quot;: &quot;Clave-ficticia-2026&quot;
+  }
+}</pre></details><details id="AuthenticatedUser"><summary>AuthenticatedUser</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;email&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;roles&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;accountType&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/AccountType&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;passwordChangeRequired&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;passwordChangeRequired&quot;
+  ]
+}</pre></details><details id="ManagedUserResponse"><summary>ManagedUserResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;nationalId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;firstName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;lastName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;email&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;active&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int32&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;accountType&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/AccountType&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;roles&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/RoleName&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="PagedResponse"><summary>PagedResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;content&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {}
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;page&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int32&quot;
+    },
+    &quot;size&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int32&quot;
+    },
+    &quot;totalElements&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int64&quot;
+    },
+    &quot;totalPages&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int32&quot;
+    },
+    &quot;first&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;last&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;page&quot;,
+    &quot;size&quot;,
+    &quot;totalElements&quot;,
+    &quot;totalPages&quot;,
+    &quot;first&quot;,
+    &quot;last&quot;
+  ]
+}</pre></details><details id="PasswordChangeResponse"><summary>PasswordChangeResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;passwordChangeRequired&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;passwordChangeRequired&quot;
+  ]
+}</pre></details><details id="PracticeReportResponse"><summary>PracticeReportResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;rows&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/PracticeReportRow&quot;
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;totalAttendanceDays&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int64&quot;
+    },
+    &quot;attendanceHours&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;acceptedActivityHours&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;totalAttendanceDays&quot;
+  ]
+}</pre></details><details id="PracticeReportRow"><summary>PracticeReportRow</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;traineeId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;traineeName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;traineeEmail&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;laboratoryName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;date&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;checkIn&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;checkOut&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;attendanceHours&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;acceptedActivityHours&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;activities&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/ReportActivityRow&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="ReportActivityRow"><summary>ReportActivityRow</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;date&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;description&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;hours&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;status&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/ActivityStatus&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="ReportScopeResponse"><summary>ReportScopeResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;role&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;laboratories&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/LaboratorySummaryResponse&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;trainees&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/ReportTraineeOption&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;canChooseLaboratory&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;canChooseTrainee&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;canChooseLaboratory&quot;,
+    &quot;canChooseTrainee&quot;
+  ]
+}</pre></details><details id="ReportTraineeOption"><summary>ReportTraineeOption</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;name&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;email&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;laboratoryId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;laboratoryName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="ResetLocalPasswordRequest"><summary>ResetLocalPasswordRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;newPassword&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;writeOnly&quot;: true,
+      &quot;description&quot;: &quot;Contraseña normal enviada únicamente por HTTPS. No registrar ni persistir en el cliente.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;newPassword&quot;
+  ]
+}</pre></details><details id="ReviewRequest"><summary>ReviewRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;decision&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/ReviewDecision&quot;
+    },
+    &quot;observation&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ],
+      &quot;description&quot;: &quot;Obligatoria y no vacía al RECHAZAR; motivo visible al practicante.&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;decision&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;decision&quot;: &quot;RECHAZADA&quot;,
+    &quot;observation&quot;: &quot;Incluye los resultados obtenidos en la actividad.&quot;
+  }
+}</pre></details><details id="SessionActivityResponse"><summary>SessionActivityResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;expiresAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date-time&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;idleExpiresAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date-time&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="SessionResponse"><summary>SessionResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;expiresAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date-time&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;idleExpiresAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date-time&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;user&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/AuthenticatedUser&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="TraineePendingCount"><summary>TraineePendingCount</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;traineeId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;pendingActivitiesCount&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int64&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;pendingActivitiesCount&quot;
+  ]
+}</pre></details><details id="TutorActivityResponse"><summary>TutorActivityResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;activityId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;date&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;format&quot;: &quot;date&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;description&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;durationHours&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;status&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;submissionId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;submissionNumber&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int32&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;submittedAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;observation&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;reviewedAt&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;Fecha y hora local del Sistema (America/Guayaquil), sin desplazamiento UTC.&quot;,
+          &quot;pattern&quot;: &quot;^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?$&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="TutorPendingCountsResponse"><summary>TutorPendingCountsResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;total&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int64&quot;
+    },
+    &quot;trainees&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/TraineePendingCount&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;total&quot;
+  ]
+}</pre></details><details id="TutorTraineeActivitiesPageResponse"><summary>TutorTraineeActivitiesPageResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;trainee&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/TutorTraineeResponse&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;acceptedHoursTotal&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;acceptedActivitiesCount&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int64&quot;
+    },
+    &quot;pendingActivitiesCount&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;format&quot;: &quot;int64&quot;
+    },
+    &quot;activities&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;allOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/components/schemas/PagedResponse&quot;
+            },
+            {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;content&quot;: {
+                  &quot;type&quot;: &quot;array&quot;,
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/components/schemas/TutorActivityResponse&quot;
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  },
+  &quot;required&quot;: [
+    &quot;acceptedActivitiesCount&quot;,
+    &quot;pendingActivitiesCount&quot;
+  ]
+}</pre></details><details id="TutorTraineeActivitiesResponse"><summary>TutorTraineeActivitiesResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;trainee&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/components/schemas/TutorTraineeResponse&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;acceptedHoursTotal&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;number&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;activities&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/components/schemas/TutorActivityResponse&quot;
+          }
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="TutorTraineeResponse"><summary>TutorTraineeResponse</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;fullName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;email&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;laboratoryId&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;format&quot;: &quot;int64&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    },
+    &quot;laboratoryName&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;null&quot;
+        }
+      ]
+    }
+  }
+}</pre></details><details id="UpdateGeneralAdministratorRequest"><summary>UpdateGeneralAdministratorRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;nationalId&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;description&quot;: &quot;Entre 1 y 10 letras ASCII o números; sin espacios.&quot;,
+      &quot;maxLength&quot;: 10
+    },
+    &quot;firstName&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 100
+    },
+    &quot;lastName&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 100
+    },
+    &quot;email&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 150,
+      &quot;format&quot;: &quot;email&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;nationalId&quot;,
+    &quot;firstName&quot;,
+    &quot;lastName&quot;,
+    &quot;email&quot;
+  ]
+}</pre></details><details id="UpdateManagedUserRequest"><summary>UpdateManagedUserRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;nationalId&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;description&quot;: &quot;Entre 1 y 10 letras ASCII o números; sin espacios.&quot;,
+      &quot;maxLength&quot;: 10
+    },
+    &quot;firstName&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 100
+    },
+    &quot;lastName&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 100
+    },
+    &quot;email&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1,
+      &quot;maxLength&quot;: 150,
+      &quot;format&quot;: &quot;email&quot;
+    },
+    &quot;roles&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/RoleName&quot;
+      },
+      &quot;maxItems&quot;: 4
+    }
+  },
+  &quot;required&quot;: [
+    &quot;nationalId&quot;,
+    &quot;firstName&quot;,
+    &quot;lastName&quot;,
+    &quot;email&quot;,
+    &quot;roles&quot;
+  ]
+}</pre></details><details id="UserStatusRequest"><summary>UserStatusRequest</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;active&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;active&quot;
+  ],
+  &quot;example&quot;: {
+    &quot;active&quot;: false
+  }
+}</pre></details><details id="ProblemDetail"><summary>ProblemDetail</summary><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;detail&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;instance&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;timestamp&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;date-time&quot;
+    }
+  }
+}</pre></details><h2>Alcance de validación</h2><p>El contrato se extrajo de las firmas actuales de controladores y records DTO; el generador y el validador están en pruebas/. No equivale a una comprobación HTTP de todos los endpoints. Las reglas adicionales del servicio se documentan en cada grupo y se contrastan mediante las pruebas del backend. No se documenta el DTO interno LoginResponse como respuesta pública.</p><p>Referencias de formato: <a href="https://spec.openapis.org/oas/v3.1.0.html">OpenAPI 3.1</a>, <a href="https://angular.dev/guide/testing">Pruebas Angular</a>, <a href="https://angular.dev/guide/http/testing">Pruebas HTTP Angular</a>.</p></html>

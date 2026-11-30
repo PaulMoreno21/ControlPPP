@@ -432,3 +432,35 @@ Verifica las fechas efectivas de descanso y las condiciones del proveedor antes 
 ### Fechas de actividades
 
 La creación individual y por lote rechaza fechas futuras según el reloj del Sistema. Este límite se aplica solo al crear; la edición conserva sus permisos anteriores. Se mantienen la prohibición de fines de semana/feriados, el límite de seis horas y la posibilidad de registrar actividades sin jornada.
+
+## Documentación API y validación reproducible
+
+La documentación de entrega está en documentacion: SRS.pdf, Manual_Usuario.pdf, Manual_Desarrollador.pdf y CTRLPRAC_CREAR.sql. El contrato API está en [documentacion/api/openapi.yaml](documentacion/api/openapi.yaml), también JSON y [referencia HTML sin conexión](documentacion/api/API_Control_PPP.html).
+
+La [matriz Excel](documentacion/pruebas/Matriz_Pruebas.xlsx) y el [reporte PDF](documentacion/pruebas/Reporte_Pruebas.pdf), también HTML/LaTeX/JSON/CSV, distinguen resultados aprobados, omitidos, parciales y pendientes. Las evidencias de la última ejecución están en documentacion/pruebas/evidencias; la evidencia original del 27/11/2026 se conserva separada en documentacion/pruebas/referencia-original. No equivale a una ejecución en tu servidor.
+
+Se incluyen las pruebas Java en Backend/src/test/java, once archivos Angular .spec.ts en Frontend/src/app y el plan k6 en pruebas/k6. Las correcciones de reasignación de tutor y concurrencia del límite de seis horas se incorporan al código de esta distribución.
+
+### Ejecutar las pruebas con Docker
+
+Después de preparar configuración y secretos con el procedimiento de instalación, desde la raíz:
+
+```sh
+docker compose -f compose.yaml -f compose.pruebas.yaml --profile pruebas run --rm pruebas-frontend
+docker compose -f compose.yaml -f compose.pruebas.yaml --profile pruebas run --rm --build --no-deps pruebas-backend
+```
+
+El primer comando instala dependencias con npm ci, ejecuta Angular, compila y valida OpenAPI. El segundo ejecuta la suite de backend sin activar Oracle: las omisiones de integración son esperadas. Los perfiles de prueba no se ejecutan al levantar el sistema normalmente. Las dependencias se descargan en la primera ejecución; reserva recursos adicionales para las herramientas y ejecútalas de forma secuencial si la VM tiene pocos recursos.
+
+Para la suite completa con Oracle y k6 en un entorno de pruebas:
+
+```sh
+docker compose -f compose.yaml up -d --wait --wait-timeout 900 oracle
+docker compose -f compose.yaml -f compose.pruebas.yaml --profile pruebas run --rm --build -e RUN_ORACLE_CONTEXT_TESTS=true -e RUN_ORACLE_READONLY_TESTS=true -e RUN_ORACLE_WORKFLOW_TESTS=true -e RUN_ORACLE_HTTP_TESTS=true pruebas-backend
+```
+
+Esta suite usa fixtures ficticios con rollback o limpieza por ID y verifica su eliminación. Las secuencias Oracle avanzan. Incluye una carga pequeña de hasta tres usuarios; no certifica capacidad de producción ni aceptación humana. La configuración habitual de puertos, TLS, claves y límites no se modifica. No publiques secretos ni archivos temporales de cuentas.
+
+Las [instrucciones completas](pruebas/README.md) explican resultados, comandos nativos y regeneración de reportes. Para las pruebas nativas sí se necesitan Java 21, Node.js 24/npm y k6 para la carga. PowerShell 7 y LaTeX solo son necesarios para regenerar los entregables correspondientes. La instalación Docker normal continúa sin exigir esas herramientas en el anfitrión.
+
+Validación de esta distribución (30/11/2026): Docker ejecutó 88 pruebas Angular y 206 Java sin fallos; compilación frontend y OpenAPI correctos. La integración Oracle quedó omitida en esta ejecución, sin presentarla como aprobada en el servidor de destino. Consulta [la evidencia de distribución](documentacion/pruebas/evidencias/validacion-distribucion.json) y los antecedentes separados del origen.

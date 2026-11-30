@@ -1,0 +1,6 @@
+[
+  { "email": "practicante01@ejemplo.invalid", "password": "CAMBIAR_CLAVE_DE_PRUEBA", "role": "PRACTICANTE" },
+  { "email": "tutor01@ejemplo.invalid", "password": "CAMBIAR_CLAVE_DE_PRUEBA", "role": "TUTOR_ESPE" },
+  { "email": "adminlaboratorio01@ejemplo.invalid", "password": "CAMBIAR_CLAVE_DE_PRUEBA", "role": "ADMIN_LABORATORIO" },
+  { "email": "admingeneral01@ejemplo.invalid", "password": "CAMBIAR_CLAVE_DE_PRUEBA", "role": "ADMIN_GENERAL" }
+]

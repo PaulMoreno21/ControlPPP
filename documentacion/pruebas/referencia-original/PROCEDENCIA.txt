@@ -1,0 +1,1 @@
+Resultados del original Contro_PPP, ejecución del 27/11/2026: 221 Java y 88 Angular aprobadas; Oracle real y carga local de hasta 3 VU. Se conservan sin atribuirlos al servidor de destino. La distribución conserva ajustes propios de UI/despliegue. Consultar los resultados actuales en ../evidencias y el README de pruebas.

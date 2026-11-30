@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-30T15:21:16.220Z",
+  "backendCollectedAt": "2026-11-30T15:16:56.6979592Z",
+  "scope": "Sin integración Oracle ejecutada en esta recopilación. La referencia del origen está separada en referencia-original.",
+  "workflows": {
+    "tests": 8,
+    "passed": false
+  },
+  "concurrency": {
+    "tests": 1,
+    "passed": false
+  },
+  "http": {
+    "tests": 1,
+    "passed": false
+  },
+  "workload": {
+    "target": "Servidor Spring Boot local en puerto aleatorio, solo 127.0.0.1",
+    "generator": "k6 local en la misma computadora",
+    "database": "Oracle configurado en .env",
+    "vuMax": 3,
+    "duration": "4 minutos de carga gradual, más smoke y cierre",
+    "accounts": 3,
+    "activityFixtures": 60,
+    "roles": [
+      "PRACTICANTE"
+    ],
+    "p95ThresholdMs": 1500,
+    "errorThreshold": "<1%",
+    "limits": "20000/IP, 500/usuario, 1000/login cada 60 s; solo servidor del test; configuración habitual conservada."
+  },
+  "smoke": null,
+  "load": null,
+  "cases": {
+    "INT-001": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No ejecutado en esta distribución durante la última validación. Para antecedentes consultar referencia-original; para repetir seguir pruebas/README.md.",
+      "Evidencia": "Pendiente de ejecución en esta distribución",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-002": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No ejecutado en esta distribución durante la última validación. Para antecedentes consultar referencia-original; para repetir seguir pruebas/README.md.",
+      "Evidencia": "Pendiente de ejecución en esta distribución",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-003": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No ejecutado en esta distribución durante la última validación. Para antecedentes consultar referencia-original; para repetir seguir pruebas/README.md.",
+      "Evidencia": "Pendiente de ejecución en esta distribución",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-004": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No ejecutado en esta distribución durante la última validación. Para antecedentes consultar referencia-original; para repetir seguir pruebas/README.md.",
+      "Evidencia": "Pendiente de ejecución en esta distribución",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-005": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No ejecutado en esta distribución durante la última validación. Para antecedentes consultar referencia-original; para repetir seguir pruebas/README.md.",
+      "Evidencia": "Pendiente de ejecución en esta distribución",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-006": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No se ejecutó una nueva importación con proveedor real sobre el calendario existente. Requiere entorno aislado para comprobar correcciones e importación anual sin afectar feriados vigentes.",
+      "Evidencia": "Pendiente",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-007": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No ejecutado en esta distribución durante la última validación. Para antecedentes consultar referencia-original; para repetir seguir pruebas/README.md.",
+      "Evidencia": "Pendiente de ejecución en esta distribución",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-008": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No se dispone aquí de una VM nueva y vacía para repetir instalación, esquema y persistencia tras reinicio. La prueba no sustituye ni altera la VM desplegada.",
+      "Evidencia": "Pendiente",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-009": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No ejecutado en esta distribución durante la última validación. Para antecedentes consultar referencia-original; para repetir seguir pruebas/README.md.",
+      "Evidencia": "Pendiente de ejecución en esta distribución",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-010": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No ejecutado en esta distribución durante la última validación. Para antecedentes consultar referencia-original; para repetir seguir pruebas/README.md.",
+      "Evidencia": "Pendiente de ejecución en esta distribución",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-011": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "Aceptación y firmas requieren a los usuarios responsables; no se atribuye aprobación humana a pruebas automáticas.",
+      "Evidencia": "Pendiente",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+/usuarios.json
+/usuarios.*.json
+!/usuarios.example.json
+/resultados/
+/.verificacion/

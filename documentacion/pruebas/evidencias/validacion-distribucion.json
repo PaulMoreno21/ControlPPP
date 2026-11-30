@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30T15:24:19.528Z",
+  "project": "Control_PPP",
+  "angular": {
+    "passed": 88,
+    "files": 11
+  },
+  "backend": {
+    "passed": 206,
+    "skipped": 12,
+    "failed": 0,
+    "suites": 29
+  },
+  "openapi": {
+    "operations": 61,
+    "validated": true
+  },
+  "docker": {
+    "compose": "compose.yaml + compose.pruebas.yaml",
+    "frontend": "pruebas-frontend: npm ci, test, build y OpenAPI; exit 0",
+    "backend": "pruebas-backend: Gradle; exit 0",
+    "k6": "Imagen de pruebas ejecuta k6 v2.0.0; no se ejecutó carga nueva en esta copia"
+  },
+  "reference": "referencia-original: Oracle real y k6 del 27/11/2026; no atribuida al destino",
+  "sourceHashes": {
+    "ActivityService.java": "d6f9e2724406b71f7901cff9db0396e0df3f23cd0db9c1c8157014dad6f3be76",
+    "AssignmentAdministrationService.java": "45061d06a9c88da5d4e708195c9e2cc121eef3fce2227b87ccfbd609f16f7cd3"
+  },
+  "preserved": [
+    ".env",
+    "secrets/",
+    "compose.yaml",
+    "logos/favicon",
+    "ajustes de jornada de la copia"
+  ],
+  "limitations": "Oracle no estaba iniciado en esta computadora: integración omitida en esta ejecución. Los casos parametrizados omitidos se agrupan en JUnit; 218 casos Java registrados y 221 al activar todos sus parámetros."
+}

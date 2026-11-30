@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-11-30T15:24:25.583Z",
+  "projectRoot": "/workspace",
+  "angular": {
+    "tests": 88,
+    "passed": 88,
+    "failed": 0,
+    "suites": 11,
+    "start": "2026-11-30T15:15:32.672Z",
+    "coverage": {
+      "lines": {
+        "total": 803,
+        "covered": 503,
+        "skipped": 0,
+        "pct": 62.64
+      },
+      "statements": {
+        "total": 1348,
+        "covered": 801,
+        "skipped": 0,
+        "pct": 59.42
+      },
+      "functions": {
+        "total": 226,
+        "covered": 121,
+        "skipped": 0,
+        "pct": 53.53
+      },
+      "branches": {
+        "total": 573,
+        "covered": 293,
+        "skipped": 0,
+        "pct": 51.13
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "backend": {
+    "tests": 218,
+    "passed": 206,
+    "failed": 0,
+    "skipped": 12,
+    "suites": 29
+  },
+  "api": {
+    "date": "2026-11-30T15:15:59.531Z",
+    "status": "APROBADO",
+    "operations": 61,
+    "schemas": 48,
+    "examples": 10,
+    "checks": [
+      "Swagger Parser: estructura y referencias OpenAPI 3.1",
+      "operationId únicos",
+      "Parámetros de ruta obligatorios",
+      "CSRF en todas las escrituras",
+      "Equivalencia JSON/YAML",
+      "10 ejemplos de cuerpos validados con JSON Schema 2020-12"
+    ],
+    "scope": "Validación estática. No demuestra respuestas reales HTTP."
+  },
+  "plannedManual": 11,
+  "manualTotal": 11,
+  "manualPartial": 0,
+  "integration": null,
+  "totalMatrix": 318,
+  "statusCounts": {
+    "APROBADA": 295,
+    "FALLIDA": 0,
+    "OMITIDA": 12,
+    "PARCIAL": 0,
+    "NO EJECUTADA": 11
+  }
+}

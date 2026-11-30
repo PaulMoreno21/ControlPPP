@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{longtable,array,booktabs,xcolor,hyperref}
+\definecolor{espe}{HTML}{3C7E40}
+\hypersetup{colorlinks=true,urlcolor=espe,linkcolor=espe}
+\setlength{\parskip}{7pt}\setlength{\parindent}{0pt}\sloppy
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{espe}Reporte de pruebas\\Control PPP}\par Versión 1.2 --- 30 de noviembre de 2026\\Distribución Control\_PPP\end{center}
+\section{Objetivo y alcance}
+Registrar evidencia reproducible de Angular, backend, Oracle y carga HTTP cuando hayan sido ejecutados. La matriz conserva casos, fuentes, pasos, esperado, obtenido y estado. Este reporte actualiza la entrega anterior con la última ejecución recopilada. La configuración del despliegue, el SRS y los manuales se conservan.
+\section{Resultados}
+\begin{tabular}{p{6.6cm}rrr}\toprule Verificación & Aprobadas & Fallidas & Omitidas\\\midrule
+Angular (11 archivos) & 88 & 0 & 0\\
+Backend (29 suites) & 206 & 0 & 12\\
+OpenAPI (61 operaciones) & 1 & 0 & 0\\\bottomrule\end{tabular}
+
+Resultado automatizado: satisfactorio para el alcance ejecutado. Los 11 escenarios amplios de integración y aceptación tienen estados independientes: 0 aprobados, 0 parciales y 11 sin ejecutar. No equivale a aceptación integral del sistema.
+\section{Entorno y método}
+Linux en Docker; Java 21; Spring Boot 4.1.1; Gradle 9.7.1; Node.js 24; Angular 22; Vitest 4.1.12 con jsdom; JUnit, Mockito y MockMvc. La evidencia Angular usa HTTP simulado y DOM jsdom. Las pruebas Hibernate de compilación de consultas no ejecutan SQL; las pruebas Oracle optativas se identifican aparte en la matriz.
+\section{Cobertura Angular y trazabilidad}
+Líneas: 62.64\%; sentencias: 59.42\%; ramas: 51.13\%; funciones: 53.53\%. Son métricas de los módulos instrumentados, no de toda la aplicación. No se midió cobertura Java con JaCoCo.
+La trazabilidad a RF es parcial. Una prueba aprobada no demuestra todos los criterios del requisito asociado. La matriz Excel y el HTML permiten filtrar aprobadas, fallidas, omitidas, parciales y no ejecutadas.
+\section{Resumen por suite Java}
+\small\begin{longtable}{p{9.8cm}rr}\toprule Suite & Casos & Omitidos\\\midrule\endhead
+FirstAdministratorCommandTest & 10 & 0\\
+PerformanceConfigurationTest & 2 & 0\\
+AsyncExportTest & 2 & 0\\
+AuditPaginationTest & 2 & 0\\
+ManagedUserInputValidationTest & 15 & 0\\
+OracleConcurrentActivitiesIntegrationTest & 1 & 1\\
+OracleHttpLoadIntegrationTest & 1 & 1\\
+OracleWorkflowIntegrationTest & 8 & 8\\
+PracticasApplicationTests & 1 & 1\\
+ActivityConsultationQueryTest & 1 & 0\\
+AuditListingQueryTest & 1 & 0\\
+GeneralAdministratorOracleReadOnlyTest & 1 & 1\\
+ApiRateLimitTest & 6 & 0\\
+CookieSessionSecurityTest & 11 & 0\\
+RequestRateLimiterTest & 4 & 0\\
+SessionIdleTimeoutTest & 8 & 0\\
+ActivityTraineeConsultationTest & 10 & 0\\
+ActivityWorkdayValidationTest & 33 & 0\\
+AuditDetailsFormatterTest & 28 & 0\\
+GeneralAdministratorServiceTest & 8 & 0\\
+HolidayEditingTest & 10 & 0\\
+FeriadosIoClientTest & 22 & 0\\
+HolidayImportServiceTest & 6 & 0\\
+HolidayImportTransactionTest & 3 & 0\\
+HolidaySynchronizationControllerTest & 2 & 0\\
+HolidaySynchronizationServiceTest & 7 & 0\\
+PasswordSessionRevocationTest & 7 & 0\\
+PracticeReportLimitsTest & 2 & 0\\
+TutorPendingCountsTest & 6 & 0\\
+\bottomrule\end{longtable}\normalsize
+\section{Estado de los escenarios amplios}
+\begin{enumerate}
+\item INT-001 — NO EJECUTADA. Alta y edición por rol, aislamiento de laboratorios y un tutor vigente. Sin ejecución ni evidencia real en esta entrega.
+\item INT-002 — NO EJECUTADA. Entrada, salida y recuperación de cierre automático en Oracle. Sin ejecución ni evidencia real en esta entrega.
+\item INT-003 — NO EJECUTADA. Transacción de lote y concurrencia sobre seis horas. Sin ejecución ni evidencia real en esta entrega.
+\item INT-004 — NO EJECUTADA. Ciclo completo de envío, rechazo, observación, corrección y aceptación. Sin ejecución ni evidencia real en esta entrega.
+\item INT-005 — NO EJECUTADA. Contenido real de PDF, XLSX, DOCX y CSV. Sin ejecución ni evidencia real en esta entrega.
+\item INT-006 — NO EJECUTADA. Precarga anual real y preservación de correcciones. Sin ejecución ni evidencia real en esta entrega.
+\item INT-007 — NO EJECUTADA. Prueba de carga con datos representativos. Sin ejecución ni evidencia real en esta entrega.
+\item INT-008 — NO EJECUTADA. Instalación limpia siguiendo README. Sin ejecución ni evidencia real en esta entrega.
+\item INT-009 — NO EJECUTADA. Cookies, CSRF y vencimiento entre navegadores reales. Sin ejecución ni evidencia real en esta entrega.
+\item INT-010 — NO EJECUTADA. Evidencia y aislamiento con datos reales de prueba. Sin ejecución ni evidencia real en esta entrega.
+\item INT-011 — NO EJECUTADA. Aceptación de usuarios por rol. Sin ejecución ni evidencia real en esta entrega.
+\end{enumerate}
+\section{Correcciones y evidencia del proyecto de origen}
+Las correcciones siguientes se detectaron y validaron en el proyecto de origen el 27/11/2026, con 221 pruebas Java y 88 Angular aprobadas. Se trasladaron a esta distribución y su evidencia se conserva en documentacion/pruebas/referencia-original. El resultado actual de esta copia es el de la tabla inicial; no se atribuye una ejecución Oracle si sus casos están omitidos.
+
+La integración Oracle detectó que reasignar tutor insertaba la nueva asignación antes de liberar el índice único vigente. Se cambia el guardado de la relación anterior a saveAndFlush antes de insertar; la prueba conserva historial y comprueba la desvinculación.
+La primera carga k6 falló por comparar milisegundos del login con segundos del JWT decodificado, pese a recibir HTTP 200. La aserción ahora compara el mismo segundo de expiración sin permitir ampliaciones de duración. La evidencia inicial se conserva en referencia-original/k6-load-inicial.json. Los resultados finales de regresión se consultan en JUnit y JSON, sin confundir un intento fallido con una aprobación.
+La prueba concurrente detectó que dos altas podían superar seis horas. Se serializan las altas y ediciones de cada practicante con bloqueo de fila antes de consultar el acumulado. La regresión usa dos conexiones y tres fechas distintas; no depende de repositorios simulados.
+\section{Reproducción y entregables}
+Las fuentes están en Contro\_PPP\_Backend/src/test/java y Frontend/src/app. Activar explícitamente RUN\_ORACLE\_CONTEXT\_TESTS, RUN\_ORACLE\_READONLY\_TESTS, RUN\_ORACLE\_WORKFLOW\_TESTS y RUN\_ORACLE\_HTTP\_TESTS con valor true para la suite real. El último requiere k6 y crea fixtures temporales; usar un entorno de pruebas.
+Ejecutar Gradle, recoger-backend.ps1, registrar-integracion.cjs, generar-entregables.cjs y generar-matriz-xlsx.ps1. Los comandos completos están en pruebas/Ejecutar\_Pruebas.html. Angular se ejecuta con npm test; OpenAPI con npm run api:validate. Matriz, reporte HTML/PDF, fuente LaTeX y evidencias se guardan en documentacion/pruebas; el contrato está en documentacion/api.
+\section{Límites de la conclusión}
+Faltan las porciones indicadas como parciales, la importación con proveedor real en entorno aislado, instalación desde cero en VM nueva y aceptación con los usuarios responsables. No se genera acta ni se atribuyen firmas. La instalación normal y sus secretos se conservan. La reproducción de integración real requiere activar sus variables en un entorno de pruebas.
+\end{document}

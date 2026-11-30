@@ -1,0 +1,219 @@
+{
+  "date": "2026-11-27T14:50:54.819Z",
+  "backendCollectedAt": "2026-11-27T14:50:54.5667508Z",
+  "scope": "Oracle real; fixtures ficticios con rollback o limpieza comprobada por ID. Secuencias consumidas no se revierten. Tareas automáticas de cierre y proveedor externo deshabilitadas en contextos de pruebas.",
+  "workflows": {
+    "tests": 11,
+    "passed": true
+  },
+  "concurrency": {
+    "tests": 1,
+    "passed": true
+  },
+  "http": {
+    "tests": 1,
+    "passed": true
+  },
+  "workload": {
+    "target": "Servidor Spring Boot local en puerto aleatorio, solo 127.0.0.1",
+    "generator": "k6 local en la misma computadora",
+    "database": "Oracle configurado en .env",
+    "vuMax": 3,
+    "duration": "4 minutos de carga gradual, más smoke y cierre",
+    "accounts": 3,
+    "activityFixtures": 60,
+    "roles": [
+      "PRACTICANTE"
+    ],
+    "p95ThresholdMs": 1500,
+    "errorThreshold": "<1%",
+    "limits": "20000/IP, 500/usuario, 1000/login cada 60 s; solo servidor del test; configuración habitual conservada."
+  },
+  "smoke": {
+    "file": "k6-smoke.json",
+    "requests": 8,
+    "rps": 0.9280521104972252,
+    "iterations": 1,
+    "httpFailureRate": 0,
+    "businessP95Ms": 58.350159999999995,
+    "businessP99Ms": 65.123232,
+    "loginP95Ms": 79.4075,
+    "rateLimited": 0,
+    "maxVus": 1,
+    "thresholds": {
+      "http_req_failed": {
+        "rate<0.01": {
+          "passed": true
+        }
+      },
+      "checks": {
+        "rate>0.99": {
+          "passed": true
+        }
+      },
+      "api_ok": {
+        "rate>0.99": {
+          "passed": true
+        }
+      },
+      "journey_ok": {
+        "rate>0.99": {
+          "passed": true
+        }
+      },
+      "auth_ok": {
+        "rate==1": {
+          "passed": true
+        }
+      },
+      "rate_limited": {
+        "count==0": {
+          "passed": true
+        }
+      },
+      "business_duration": {
+        "p(95)<1500": {
+          "passed": true
+        }
+      },
+      "login_duration": {
+        "p(95)<3000": {
+          "passed": true
+        }
+      }
+    }
+  },
+  "load": {
+    "file": "k6-load.json",
+    "requests": 194,
+    "rps": 0.7816393855960515,
+    "iterations": 42,
+    "httpFailureRate": 0,
+    "businessP95Ms": 26.6032,
+    "businessP99Ms": 30.106000000000016,
+    "loginP95Ms": 77.77652,
+    "rateLimited": 0,
+    "maxVus": 3,
+    "thresholds": {
+      "journey_ok": {
+        "rate>0.99": {
+          "passed": true
+        }
+      },
+      "auth_ok": {
+        "rate==1": {
+          "passed": true
+        }
+      },
+      "business_duration": {
+        "p(95)<1500": {
+          "passed": true
+        }
+      },
+      "login_duration": {
+        "p(95)<3000": {
+          "passed": true
+        }
+      },
+      "http_req_failed": {
+        "rate<0.01": {
+          "passed": true
+        }
+      },
+      "rate_limited": {
+        "count==0": {
+          "passed": true
+        }
+      },
+      "checks": {
+        "rate>0.99": {
+          "passed": true
+        }
+      },
+      "api_ok": {
+        "rate>0.99": {
+          "passed": true
+        }
+      }
+    }
+  },
+  "cases": {
+    "INT-001": {
+      "Estado": "PARCIAL",
+      "Obtenido": "Oracle: edición de nombre y roles, desactivación, reasignación y desvinculación con historial. Faltan alta e aislamiento completo por rol en navegador.",
+      "Evidencia": "evidencias/backend-resultados.json",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-002": {
+      "Estado": "PARCIAL",
+      "Obtenido": "Oracle: entrada persistida, nueva lectura y salida limitada a entrada + 6 h el mismo día con reloj controlado. Falta reiniciar realmente el proceso con jornadas vencidas.",
+      "Evidencia": "evidencias/backend-resultados.json",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-003": {
+      "Estado": "APROBADA",
+      "Obtenido": "Lote inválido sin inserciones parciales y tres carreras con dos transacciones Oracle simultáneas sobre una hora disponible. Resultado de concurrencia: aprobado",
+      "Evidencia": "evidencias/backend-resultados.json",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-004": {
+      "Estado": "PARCIAL",
+      "Obtenido": "Ciclo completo en servicios + Oracle: enviar, rechazar con observación, corregir, reenviar y aceptar; dos envíos históricos y cero pendientes finales. Falta recorrido entre dos navegadores reales.",
+      "Evidencia": "evidencias/backend-resultados.json",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-005": {
+      "Estado": "APROBADA",
+      "Obtenido": "Los cuatro archivos se generaron con datos Oracle y se abrieron con PDFBox/POI/lector CSV; solo aceptadas, horas 09:00/15:00 y rango desde primera actividad. No es una revisión visual en Office.",
+      "Evidencia": "evidencias/backend-resultados.json",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-006": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No se ejecutó una nueva importación con proveedor real sobre el calendario existente. Requiere entorno aislado para comprobar correcciones e importación anual sin afectar feriados vigentes.",
+      "Evidencia": "Pendiente",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-007": {
+      "Estado": "PARCIAL",
+      "Obtenido": "k6 HTTP real: smoke 1 VU y carga gradual hasta 3 VU durante 4 minutos, tres cuentas ficticias y 60 actividades. No mide capacidad máxima ni todos los roles ni volumen de producción.",
+      "Evidencia": "evidencias/k6-load.json",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-008": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "No se dispone aquí de una VM nueva y vacía para repetir instalación, esquema y persistencia tras reinicio. La prueba no sustituye ni altera la VM desplegada.",
+      "Evidencia": "Pendiente",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-009": {
+      "Estado": "PARCIAL",
+      "Obtenido": "HTTP real: rechazo sin CSRF, login válido e inválido, cookie HttpOnly/SameSite, sesión y revocación al salir. Servidor aislado en loopback HTTP; falta verificar TLS, expiración y pestañas en navegador real.",
+      "Evidencia": "evidencias/backend-resultados.json",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-010": {
+      "Estado": "PARCIAL",
+      "Obtenido": "Oracle: LOGIN_FALLIDO de cuenta ficticia y ausencia de contraseña en el detalle; auditorías de servicios dentro de las pruebas. Falta recorrido completo de consulta y aislamiento en UI.",
+      "Evidencia": "evidencias/backend-resultados.json",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    },
+    "INT-011": {
+      "Estado": "NO EJECUTADA",
+      "Obtenido": "Aceptación y firmas requieren a los usuarios responsables; no se atribuye aprobación humana a pruebas automáticas.",
+      "Evidencia": "Pendiente",
+      "Caso": "Ejecución de integración 27/11/2026",
+      "Fuente": "Contro_PPP_Backend/src/test/java/ec/edu/espe/practicas/integration/"
+    }
+  }
+}

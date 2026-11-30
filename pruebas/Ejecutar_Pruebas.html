@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Ejecutar pruebas Control PPP</title><body style="font:18px/1.6 system-ui;max-width:950px;margin:auto;padding:24px"><h1>Ejecutar pruebas de esta distribución</h1><p>Desde Frontend: <code>npm ci</code>, <code>npm test</code> y <code>npm run api:validate</code>.</p><p>Desde Backend en PowerShell, con Oracle configurado en .env:</p><pre>$env:GRADLE_USER_HOME = Join-Path (Get-Location).Path &#39;.gradle-home&#39;
+$env:RUN_ORACLE_CONTEXT_TESTS = &#39;true&#39;
+$env:RUN_ORACLE_READONLY_TESTS = &#39;true&#39;
+$env:RUN_ORACLE_WORKFLOW_TESTS = &#39;true&#39;
+$env:RUN_ORACLE_HTTP_TESTS = &#39;true&#39;
+.\gradlew.bat test --rerun-tasks --no-daemon</pre><p>La última opción necesita k6 instalado. En Linux se pueden pasar estas variables al comando ./gradlew. Sin activación explícita las pruebas Oracle se omiten. Los contextos de prueba desactivan sincronización externa y cierre programado; las pruebas de flujo revierten sus filas y las de HTTP/concurrencia limpian fixtures propios. Las secuencias avanzan.</p><p>Desde la raíz de esta distribución, después de la ejecución:</p><pre>powershell -ExecutionPolicy Bypass -File pruebas/recoger-backend.ps1
+node pruebas/registrar-integracion.cjs
+node pruebas/generar-entregables.cjs
+powershell -ExecutionPolicy Bypass -File pruebas/generar-matriz-xlsx.ps1
+node pruebas/verificar-entregables.cjs</pre><p>En Linux ejecutar los .ps1 con PowerShell 7 (pwsh). La fuente Reporte_Pruebas.tex se compila con pdflatex; los auxiliares pueden guardarse en .local/pruebas-pdf. OpenAPI se regenera con generar-openapi.cjs, validar-openapi.cjs y documentar-api.cjs. No se cambia la copia de distribución.</p><p><a href="../documentacion/pruebas/Reporte_Pruebas.html">Reporte y matriz</a>. Tras actualizar el contrato, volver a ejecutar el validador. La copia de distribución no se modifica.</p></body></html>

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-27",
+  "scope": "Incidencias detectadas durante la integración; consultar backend-resultados.json e integracion-real.json para la aprobación final.",
+  "incidents": [
+    {
+      "id": "INC-001",
+      "scenario": "Reasignar tutor con Oracle",
+      "observed": "ORA-00001 en IND_CWASGVIG al insertar la nueva asignación antes de actualizar la anterior.",
+      "change": "saveAndFlush de la asignación anterior antes de insertar la nueva, dentro de la misma transacción.",
+      "regression": "OracleWorkflowIntegrationTest.reasignacionMantieneUnTutorVigenteYDesvinculaSinBorrarHistorial"
+    },
+    {
+      "id": "INC-002",
+      "scenario": "Aserción de mantenimiento de sesión en k6",
+      "observed": "El primer load se abortó con HTTP 200 al comparar expiración con precisión diferente: milisegundos de login y segundos JWT.",
+      "change": "Comparar el mismo segundo de expiración; se conserva la comprobación del límite absoluto y de inactividad.",
+      "evidence": "k6-load-inicial.json",
+      "regression": "OracleHttpLoadIntegrationTest.k6SmokeYCargaGradualTresUsuariosConOracle"
+    },
+    {
+      "id": "INC-003",
+      "scenario": "Dos altas simultáneas con cinco horas ya registradas",
+      "observed": "Ambas transacciones podían aceptar la hora disponible y superar el máximo de seis.",
+      "change": "Bloqueo pesimista de la fila del practicante antes de calcular horas en altas, lotes y ediciones.",
+      "regression": "OracleConcurrentActivitiesIntegrationTest.dosTransaccionesSimultaneasNoSuperanSeisHoras"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="88" failures="0" errors="0" time="6.472878843">
+    <testsuite name="src/app/core/date-format.spec.ts" timestamp="2026-11-30T15:15:40.720Z" hostname="b0c38f15bc8f" tests="12" failures="0" errors="0" skipped="0" time="0.043592657">
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; muestra día/mes/año sin convertir de zona horaria" time="0.006920876">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; admite un 29 de febrero de año bisiesto" time="0.003075536">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; rechaza fecha inválida 29/02/2026" time="0.000646324">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; rechaza fecha inválida 31/04/2026" time="0.000357776">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; rechaza fecha inválida 00/10/2026" time="0.000361092">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; rechaza fecha inválida 05/13/2026" time="0.00025785">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; rechaza fecha inválida 2026-10-05" time="0.00022533">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; rechaza fecha inválida 5/10/2026" time="0.000338019">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; separa fecha vacía de la validación requerida" time="0.009054679">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; informa formato inválido en el formulario" time="0.003905174">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; bloquea una fecha de creación posterior al máximo" time="0.00121358">
+        </testcase>
+        <testcase classname="src/app/core/date-format.spec.ts" name="Fechas de los formularios &gt; permite registrar actividades de fechas pasadas y del día" time="0.000843591">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/activities/activity.service.spec.ts" timestamp="2026-11-30T15:15:40.738Z" hostname="b0c38f15bc8f" tests="6" failures="0" errors="0" skipped="0" time="0.338869228">
+        <testcase classname="src/app/core/activities/activity.service.spec.ts" name="Consulta y envío de actividades &gt; obtiene inicio real de prácticas sin imponer inicio de mes" time="0.062124497">
+        </testcase>
+        <testcase classname="src/app/core/activities/activity.service.spec.ts" name="Consulta y envío de actividades &gt; conserva rango y paginación en la consulta y observación del rechazo" time="0.018043603">
+        </testcase>
+        <testcase classname="src/app/core/activities/activity.service.spec.ts" name="Consulta y envío de actividades &gt; envía varias actividades manteniendo descripciones y horas" time="0.06866464">
+        </testcase>
+        <testcase classname="src/app/core/activities/activity.service.spec.ts" name="Consulta y envío de actividades &gt; propaga un rechazo de regla de negocio sin convertirlo en éxito" time="0.035997713">
+        </testcase>
+        <testcase classname="src/app/core/activities/activity.service.spec.ts" name="Consulta y envío de actividades &gt; elimina la actividad identificada" time="0.034693114">
+        </testcase>
+        <testcase classname="src/app/core/activities/activity.service.spec.ts" name="Consulta y envío de actividades &gt; envía a revisión sin reenviar ni modificar la descripción" time="0.085963957">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/administration/managed-user-validation.spec.ts" timestamp="2026-11-30T15:15:40.746Z" hostname="b0c38f15bc8f" tests="20" failures="0" errors="0" skipped="0" time="0.214926169">
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; acepta identificación 1234567890" time="0.059531892">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; acepta identificación ABC123" time="0.084170567">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; acepta identificación 1" time="0.00407492">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza identificación " time="0.000779041">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza identificación 12345678901" time="0.000539776">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza identificación 12 34" time="0.0004992">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza identificación &lt;script&gt;" time="0.000454417">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; admite nombre José María" time="0.007330003">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; admite nombre María-José" time="0.014487487">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; admite nombre O&apos;Connor" time="0.000783249">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza nombre inválido" time="0.000615646">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza nombre inválido" time="0.000420563">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza nombre inválido" time="0.000946405">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza nombre inválido" time="0.000505201">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; valida el valor recortado que se enviará sin modificar el control" time="0.000735675">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza correo sin-arroba" time="0.009138792">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza correo a@dominio" time="0.007350665">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza correo a@@dominio.ec" time="0.001639053">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; rechaza correo a b@dominio.ec" time="0.00042415">
+        </testcase>
+        <testcase classname="src/app/core/administration/managed-user-validation.spec.ts" name="Validación de identidad de usuarios &gt; admite correo institucional válido" time="0.001059614">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/attendance/attendance.service.spec.ts" timestamp="2026-11-30T15:15:40.768Z" hostname="b0c38f15bc8f" tests="4" failures="0" errors="0" skipped="0" time="0.51215777">
+        <testcase classname="src/app/core/attendance/attendance.service.spec.ts" name="Peticiones de asistencia &gt; interpreta 204 como ausencia de jornada" time="0.293139898">
+        </testcase>
+        <testcase classname="src/app/core/attendance/attendance.service.spec.ts" name="Peticiones de asistencia &gt; checkIn no envía hora del cliente" time="0.162891304">
+        </testcase>
+        <testcase classname="src/app/core/attendance/attendance.service.spec.ts" name="Peticiones de asistencia &gt; checkOut no envía hora del cliente" time="0.027854587">
+        </testcase>
+        <testcase classname="src/app/core/attendance/attendance.service.spec.ts" name="Peticiones de asistencia &gt; consulta historial paginado sin descargar toda la tabla" time="0.015195032">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/reports/activity-report.service.spec.ts" timestamp="2026-11-30T15:15:40.773Z" hostname="b0c38f15bc8f" tests="5" failures="0" errors="0" skipped="0" time="0.195609779">
+        <testcase classname="src/app/core/reports/activity-report.service.spec.ts" name="Exportación de bitácora &gt; descarga csv desde el inicio de prácticas y conserva nombre del archivo" time="0.072703947">
+        </testcase>
+        <testcase classname="src/app/core/reports/activity-report.service.spec.ts" name="Exportación de bitácora &gt; descarga pdf desde el inicio de prácticas y conserva nombre del archivo" time="0.028388386">
+        </testcase>
+        <testcase classname="src/app/core/reports/activity-report.service.spec.ts" name="Exportación de bitácora &gt; descarga xlsx desde el inicio de prácticas y conserva nombre del archivo" time="0.016562045">
+        </testcase>
+        <testcase classname="src/app/core/reports/activity-report.service.spec.ts" name="Exportación de bitácora &gt; descarga docx desde el inicio de prácticas y conserva nombre del archivo" time="0.020581827">
+        </testcase>
+        <testcase classname="src/app/core/reports/activity-report.service.spec.ts" name="Exportación de bitácora &gt; propaga denegación de exportación para mostrar el aviso de error" time="0.051415083">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/auth/access.spec.ts" timestamp="2026-11-30T15:15:40.779Z" hostname="b0c38f15bc8f" tests="6" failures="0" errors="0" skipped="0" time="0.369329708">
+        <testcase classname="src/app/core/auth/access.spec.ts" name="Protección de rutas &gt; redirige al login sin sesión" time="0.251348706">
+        </testcase>
+        <testcase classname="src/app/core/auth/access.spec.ts" name="Protección de rutas &gt; obliga a cambiar contraseña temporal" time="0.027404737">
+        </testcase>
+        <testcase classname="src/app/core/auth/access.spec.ts" name="Protección de rutas &gt; permite acceder al cambio de contraseña obligatorio" time="0.016713929">
+        </testcase>
+        <testcase classname="src/app/core/auth/access.spec.ts" name="Protección de rutas &gt; permite navegar con sesión válida" time="0.01472279">
+        </testcase>
+        <testcase classname="src/app/core/auth/access.spec.ts" name="Protección de rutas &gt; impide acceder a administración con rol de practicante" time="0.023852039">
+        </testcase>
+        <testcase classname="src/app/core/auth/access.spec.ts" name="Protección de rutas &gt; admite cualquiera de los roles autorizados en una cuenta multirrol" time="0.02819178">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/auth/auth.interceptor.spec.ts" timestamp="2026-11-30T15:15:40.786Z" hostname="b0c38f15bc8f" tests="8" failures="0" errors="0" skipped="0" time="0.389787293">
+        <testcase classname="src/app/core/auth/auth.interceptor.spec.ts" name="Errores de sesión HTTP &gt; borra sesión al recibir 401 de una consulta protegida y propaga error" time="0.18496389">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.interceptor.spec.ts" name="Errores de sesión HTTP &gt; no cierra sesión por un 401 de /api/v1/auth/login" time="0.031821404">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.interceptor.spec.ts" name="Errores de sesión HTTP &gt; no cierra sesión por un 401 de /api/v1/auth/session" time="0.015699945">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.interceptor.spec.ts" name="Errores de sesión HTTP &gt; no cierra sesión por un 401 de https://externo.example/api/v1/data" time="0.019122303">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.interceptor.spec.ts" name="Errores de sesión HTTP &gt; conserva sesión ante error 403" time="0.015635054">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.interceptor.spec.ts" name="Errores de sesión HTTP &gt; conserva sesión ante error 422" time="0.042498763">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.interceptor.spec.ts" name="Errores de sesión HTTP &gt; conserva sesión ante error 429" time="0.020000696">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.interceptor.spec.ts" name="Errores de sesión HTTP &gt; conserva sesión ante error 500" time="0.022020806">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/auth/auth.service.spec.ts" timestamp="2026-11-30T15:15:40.795Z" hostname="b0c38f15bc8f" tests="9" failures="0" errors="0" skipped="0" time="0.602283394">
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; solicita CSRF antes del login y conserva sesión sin persistir credenciales" time="0.290423145">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; no inicia sesión con credenciales rechazadas" time="0.045606916">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; restaura sesión desde servidor al iniciar, después de obtener CSRF" time="0.019431013">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; permite cargar login aunque servidor no esté disponible" time="0.016106398">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; cierra sesión en servidor antes de limpiar estado y redirigir" time="0.028600064">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; un fallo de logout conserva sesión y permite reintentar" time="0.025197351">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; no restaura una respuesta de sesión que llegó después del cierre" time="0.035549861">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; comprueba sesión al vencer inactividad y redirige cuando servidor la rechaza" time="0.02805841">
+        </testcase>
+        <testcase classname="src/app/core/auth/auth.service.spec.ts" name="Sesión del navegador &gt; limita la expiración de inactividad al vencimiento absoluto" time="0.030832696">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/pagination/pagination.component.spec.ts" timestamp="2026-11-30T15:15:40.810Z" hostname="b0c38f15bc8f" tests="4" failures="0" errors="0" skipped="0" time="1.368044909">
+        <testcase classname="src/app/shared/pagination/pagination.component.spec.ts" name="Paginación de tablas &gt; muestra tres páginas para 31 elementos a 15 por página" time="0.013237668">
+        </testcase>
+        <testcase classname="src/app/shared/pagination/pagination.component.spec.ts" name="Paginación de tablas &gt; no emite páginas inexistentes ni repite la actual" time="0.008121549">
+        </testcase>
+        <testcase classname="src/app/shared/pagination/pagination.component.spec.ts" name="Paginación de tablas &gt; reduce controles cuando hay muchas páginas" time="0.005471009">
+        </testcase>
+        <testcase classname="src/app/shared/pagination/pagination.component.spec.ts" name="Paginación de tablas &gt; al hacer clic en página 2 emite navegación" time="1.336106224">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" timestamp="2026-11-30T15:15:40.817Z" hostname="b0c38f15bc8f" tests="8" failures="0" errors="0" skipped="0" time="1.056576378">
+        <testcase classname="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" name="Pantalla Mis actividades &gt; consulta desde el primer día real y presenta rechazo sin pulsar calendario" time="0.525987384">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" name="Pantalla Mis actividades &gt; Consultar libera indicador al terminar respuesta" time="0.116214677">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" name="Pantalla Mis actividades &gt; muestra error y termina carga si falla la consulta" time="0.08903798">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" name="Pantalla Mis actividades &gt; no consulta rangos invertidos" time="0.063473083">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" name="Pantalla Mis actividades &gt; al corregir rechazo muestra observación y permite modificar borrador de otra fecha" time="0.064720868">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" name="Pantalla Mis actividades &gt; bloquea fecha futura cuando se trata de creación" time="0.064901538">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" name="Pantalla Mis actividades &gt; permite corregir borrador o rechazo, pero no actividad aceptada" time="0.066596178">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/activities/trainee-activities.page.spec.ts" name="Pantalla Mis actividades &gt; cuenta actividades registradas y nuevas dentro de seis horas" time="0.059766512">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/pages/trainee/attendance/trainee-attendance.page.spec.ts" timestamp="2026-11-30T15:15:40.833Z" hostname="b0c38f15bc8f" tests="6" failures="0" errors="0" skipped="0" time="1.381701558">
+        <testcase classname="src/app/pages/trainee/attendance/trainee-attendance.page.spec.ts" name="Pantalla de jornada del practicante &gt; muestra jornada existente al abrir la pestaña sin pulsar registrar" time="1.107069578">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/attendance/trainee-attendance.page.spec.ts" name="Pantalla de jornada del practicante &gt; termina registrando y cambia el botón a salida con hora del servidor" time="0.077162741">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/attendance/trainee-attendance.page.spec.ts" name="Pantalla de jornada del practicante &gt; no duplica solicitudes si se pulsa dos veces" time="0.045167909">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/attendance/trainee-attendance.page.spec.ts" name="Pantalla de jornada del practicante &gt; libera el botón y muestra aviso tras fallo al registrar" time="0.043818558">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/attendance/trainee-attendance.page.spec.ts" name="Pantalla de jornada del practicante &gt; calcula total de jornada cerrada de seis horas" time="0.058016344">
+        </testcase>
+        <testcase classname="src/app/pages/trainee/attendance/trainee-attendance.page.spec.ts" name="Pantalla de jornada del practicante &gt; no presenta horas trabajadas finales si falta salida" time="0.038221161">
+        </testcase>
+    </testsuite>
+</testsuites>

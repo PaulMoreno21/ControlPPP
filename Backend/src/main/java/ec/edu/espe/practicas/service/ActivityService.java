@@ -126,6 +126,7 @@ public class ActivityService {
             LocalDate date,
             String description,
             BigDecimal durationHours) {
+        findActiveUser(traineeId);
         Activity activity = findOwnedActivity(traineeId, activityId);
         if (activity.getStatus() != ActivityStatus.BORRADOR
                 && activity.getStatus() != ActivityStatus.RECHAZADA) {
@@ -391,7 +392,8 @@ public class ActivityService {
     }
 
     private User findActiveUser(Long traineeId) {
-        User trainee = userRepository.findById(traineeId)
+        // Serializa altas y ediciones de un practicante antes de consultar el acumulado.
+        User trainee = userRepository.findByIdForUpdate(traineeId)
                 .orElseThrow(() -> new ResourceNotFoundException("No existe el practicante indicado."));
         if (!Integer.valueOf(1).equals(trainee.getActive())) {
             throw new BusinessRuleViolationException("La cuenta del practicante está inactiva.");
