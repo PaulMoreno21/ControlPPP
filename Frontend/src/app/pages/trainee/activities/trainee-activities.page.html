@@ -106,7 +106,7 @@
       <label>Hasta<span class="date-input-wrap"><input type="text" name="to" [(ngModel)]="to" inputmode="numeric" placeholder="dd/mm/yyyy" aria-label="Fecha final, formato día/mes/año" /><button class="calendar-button" type="button" aria-label="Abrir calendario para fecha final" (click)="openDatePicker(toPicker)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v4M8 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><input #toPicker class="native-date-picker" type="date" [value]="pickerDate(to)" (change)="setFilterDateFromPicker($event, 'to')" tabindex="-1" aria-hidden="true" /></span></label>
       <button class="secondary-button" type="submit">Consultar</button>
     </form>
-    <p class="pending-activities-note">Las actividades enviadas a revisión se mantienen visibles aunque su fecha no esté en el rango consultado.</p>
+    
     @if (pendingLoading && pendingActivities.length === 0) { <div class="pending-loading" role="status">Consultando actividades pendientes de revisión…</div> }
     @if (loading) { <div class="empty-state">Cargando actividades…</div> }
     @else if (totalActivities === 0) { <div class="empty-state"><strong>No hay actividades en este rango</strong><span>Cuando registres una actividad, aparecerá aquí.</span></div> }

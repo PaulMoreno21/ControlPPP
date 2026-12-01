@@ -21,7 +21,7 @@
     @if (status === 'NOT_STARTED') {
       <div class="attendance-action"><p>Registra tu entrada al iniciar la jornada. El sistema usa la fecha y hora del servidor para guardar la asistencia.</p><button class="primary-button" type="button" (click)="registerCheckIn()" [disabled]="saving">{{ saving ? 'Registrando…' : 'Registrar entrada' }}</button></div>
     } @else if (status === 'IN_PROGRESS') {
-      <div class="attendance-action"><p>Tu jornada está abierta. Registra la salida al terminar; al completar seis horas el sistema la cierra automáticamente.</p><button class="primary-button" type="button" (click)="registerCheckOut()" [disabled]="saving">{{ saving ? 'Registrando…' : 'Registrar salida' }}</button></div>
+      <div class="attendance-action"><button class="primary-button" type="button" (click)="registerCheckOut()" [disabled]="saving">{{ saving ? 'Registrando…' : 'Registrar salida' }}</button></div>
     } @else {
       <div class="attendance-complete"><strong>Jornada finalizada</strong><span>La entrada y salida de hoy quedaron registradas.</span></div>
     }
